@@ -1,0 +1,691 @@
+.root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050505;
+  user-select: none;
+  cursor: grab;
+}
+
+.root:active {
+  cursor: grabbing;
+}
+
+.canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 88%, transparent 100%);
+}
+
+/* OpenBear 官网级克制天幕极光（仅在顶部自然漫射，底部零硬边无缝融于 #050505） */
+.topCelestialGlow {
+  position: absolute;
+  left: 50%;
+  top: -30vh;
+  z-index: 2;
+  width: min(1500px, 130vw);
+  height: 78vh;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgba(150, 178, 255, 0.2),
+    rgba(72, 108, 232, 0.1) 42%,
+    rgba(32, 56, 150, 0.035) 70%,
+    transparent 100%
+  );
+  transition: opacity 2.2s ease 0.4s;
+}
+
+.rootIntro .topCelestialGlow {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* 统一纯净黑曜石毛玻璃面板（消除局部脏蓝斑块，保持高级一致的微高光金属边） */
+.obsidianPanel {
+  position: relative;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(16, 18, 24, 0.88) 0%, rgba(9, 10, 14, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+/* 整机展示态顶部标题区 */
+.showcaseHeader {
+  position: absolute;
+  top: 86px;
+  left: 50%;
+  z-index: 12;
+  width: min(760px, 92vw);
+  transform: translate3d(-50%, 0, 0);
+  text-align: center;
+  pointer-events: none;
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.showcaseHeaderVisible {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0);
+}
+
+.showcaseHeaderHidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-50%, -18px, 0);
+}
+
+.showcaseEyebrow {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: rgba(186, 206, 248, 0.66);
+}
+
+.showcaseTitle {
+  margin: 10px 0 0;
+  font-size: clamp(1.65rem, 2.75vw, 2.45rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #ffffff 0%, rgba(218, 230, 255, 0.86) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-wrap: balance;
+}
+
+.showcaseSub {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(196, 210, 238, 0.58);
+}
+
+.clickGlassesCue {
+  pointer-events: auto;
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: rgba(232, 240, 255, 0.88);
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.clickGlassesCue:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(165, 198, 255, 0.42);
+  color: #ffffff;
+}
+
+.cuePulseDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #9ec5ff;
+  box-shadow: 0 0 10px rgba(158, 197, 255, 0.9);
+}
+
+.hudVisible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+}
+
+.hudHidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* 3D 悬浮投影微标签 */
+.pinLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.pinLayerVisible {
+  opacity: 1;
+}
+
+.spatialPin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: rgba(12, 14, 20, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  color: rgba(226, 234, 255, 0.85);
+  font-size: 10.5px;
+  font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  transition: all 0.18s ease;
+}
+
+.spatialPin:hover,
+.spatialPinActive {
+  background: rgba(28, 36, 56, 0.94);
+  border-color: rgba(165, 198, 255, 0.72);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(130, 168, 255, 0.28);
+}
+
+.pinIdx {
+  color: #9ec5ff;
+  font-weight: 600;
+}
+
+/* 右侧一体化黑曜石检视抽屉 */
+.rightInspector {
+  position: absolute;
+  right: 24px;
+  top: 82px;
+  z-index: 15;
+  width: 344px;
+  cursor: default;
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.inspectorVisible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.inspectorHidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(18px, 0, 0);
+}
+
+.rightInspector .obsidianPanel {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.panelHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.panelEyebrow {
+  font-size: 9.5px;
+  letter-spacing: 0.11em;
+  color: rgba(176, 196, 236, 0.62);
+  font-family: "SFMono-Regular", Menlo, monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inlineCollapseBtn {
+  flex-shrink: 0;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(226, 234, 255, 0.82);
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.inlineCollapseBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* 单行 5 格等宽精密分段切换器 */
+.segmentedTabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 3px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.segTab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  height: 36px;
+  padding: 0 2px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(186, 200, 228, 0.58);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.segTab:hover {
+  color: rgba(236, 243, 255, 0.9);
+}
+
+.segTabActive {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.segIdx {
+  font-size: 10px;
+  font-weight: 600;
+  font-family: "SFMono-Regular", Menlo, monospace;
+  color: #9ec5ff;
+}
+
+.segCode {
+  font-size: 9px;
+  font-family: "SFMono-Regular", Menlo, monospace;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.inspectorMedia {
+  position: relative;
+  height: 136px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #07090d;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.inspectorMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.12) brightness(0.8) saturate(0.78);
+}
+
+.mediaVignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%, transparent 32%, rgba(6, 8, 13, 0.72) 100%),
+    linear-gradient(180deg, rgba(6, 8, 13, 0.18) 0%, rgba(6, 8, 13, 0.78) 100%);
+  pointer-events: none;
+}
+
+.mediaPrice {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(8, 10, 15, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: "SFMono-Regular", Menlo, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.mediaBay {
+  position: absolute;
+  left: 11px;
+  bottom: 9px;
+  font-family: "SFMono-Regular", Menlo, monospace;
+  font-size: 10.5px;
+  color: rgba(218, 230, 255, 0.84);
+}
+
+.inspectorBody {
+  display: flex;
+  flex-direction: column;
+}
+
+.inspectorTitleRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.inspectorTitle {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.inspectorModel {
+  font-size: 11px;
+  font-family: "SFMono-Regular", Menlo, monospace;
+  color: #9ec5ff;
+}
+
+.inspectorRole {
+  margin: 5px 0 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(226, 236, 255, 0.88);
+}
+
+.inspectorDesc {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.56;
+  color: rgba(186, 200, 228, 0.6);
+}
+
+.specGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.specCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.specKey {
+  font-size: 10px;
+  color: rgba(160, 176, 208, 0.48);
+}
+
+.specVal {
+  font-size: 11px;
+  font-family: "SFMono-Regular", Menlo, monospace;
+  color: rgba(236, 243, 255, 0.88);
+}
+
+.voiceBox {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.voiceHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.voiceBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(219, 234, 254, 0.84);
+}
+
+.voiceDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(158, 197, 255, 0.5);
+}
+
+.voiceDotActive {
+  background: #60a5fa;
+  box-shadow: 0 0 10px #60a5fa;
+}
+
+.voiceBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2ecff;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.voiceBtn:hover {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.voiceQuote {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: rgba(214, 226, 250, 0.68);
+}
+
+/* 底部悬浮控台 */
+.bottomDockWrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 26px;
+  z-index: 16;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.bottomDock {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: default;
+}
+
+.scrubGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.scrubLabel {
+  font-size: 11px;
+  color: rgba(196, 208, 235, 0.62);
+  white-space: nowrap;
+}
+
+.scrubTrack {
+  position: relative;
+  width: 120px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.scrubTrack::before {
+  content: "";
+  width: 100%;
+  height: 2.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.scrubFill {
+  position: absolute;
+  left: 0;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7aa7ff, #dce8ff);
+  pointer-events: none;
+}
+
+.scrubThumb {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 0 10px rgba(158, 197, 255, 0.85);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.scrubValue {
+  min-width: 30px;
+  font-size: 11px;
+  font-family: "SFMono-Regular", Menlo, monospace;
+  color: #dcecff;
+  text-align: right;
+}
+
+.dockDivider {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dockActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.primaryDockBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(180deg, #f8fafc 0%, #dbe7ff 100%);
+  color: #070a12;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(186, 210, 255, 0.22);
+  transition: all 0.16s ease;
+}
+
+.primaryDockBtn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.primaryDockBtnAlt {
+  background: rgba(158, 197, 255, 0.16);
+  border-color: rgba(158, 197, 255, 0.45);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.ghostDockBtn,
+.iconDockBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.035);
+  color: rgba(226, 234, 255, 0.78);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.iconDockBtn {
+  width: 32px;
+  padding: 0;
+}
+
+.ghostDockBtn:hover,
+.iconDockBtn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.ghostDockBtnActive {
+  background: rgba(158, 197, 255, 0.15);
+  border-color: rgba(158, 197, 255, 0.42);
+  color: #ffffff;
+}
+
+@media (max-width: 1080px) {
+  .rightInspector {
+    display: none;
+  }
+  .pinLayer {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .hideOnMobile {
+    display: none;
+  }
+  .bottomDock {
+    border-radius: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .dockDivider {
+    display: none;
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "source": "omiGlass assembled preview (mm, mirrored for right optical bay)",
+  "scale": 0.017816742081447963,
+  "parts": [
+    {
+      "name": "front",
+      "positionOffset": 0,
+      "positionCount": 45159,
+      "indexOffset": 180636,
+      "indexCount": 90366,
+      "edgeOffset": 542100,
+      "edgeCount": 61122,
+      "min": [
+        -1.3803,
+        -0.4579,
+        0.6033
+      ],
+      "max": [
+        1.3799,
+        0.4585,
+        0.8202
+      ]
+    },
+    {
+      "name": "frameBack",
+      "positionOffset": 786588,
+      "positionCount": 25299,
+      "indexOffset": 887784,
+      "indexCount": 51126,
+      "edgeOffset": 1092288,
+      "edgeCount": 23250,
+      "min": [
+        -1.4555,
+        -0.4449,
+        0.0146
+      ],
+      "max": [
+        1.4552,
+        0.4709,
+        0.7499
+      ]
+    },
+    {
+      "name": "legR",
+      "positionOffset": 1185288,
+      "positionCount": 6135,
+      "indexOffset": 1209828,
+      "indexCount": 12330,
+      "edgeOffset": 1259148,
+      "edgeCount": 5346,
+      "min": [
+        -1.5754,
+        -0.7581,
+        -2.0514
+      ],
+      "max": [
+        -1.2367,
+        0.4037,
+        0.0399
+      ]
+    },
+    {
+      "name": "legL",
+      "positionOffset": 1280532,
+      "positionCount": 6237,
+      "indexOffset": 1305480,
+      "indexCount": 12534,
+      "edgeOffset": 1355616,
+      "edgeCount": 5370,
+      "min": [
+        1.2369,
+        -0.7595,
+        -2.0559
+      ],
+      "max": [
+        1.5754,
+        0.4025,
+        0.0354
+      ]
+    },
+    {
+      "name": "coverR",
+      "positionOffset": 1377096,
+      "positionCount": 3663,
+      "indexOffset": 1391748,
+      "indexCount": 7290,
+      "edgeOffset": 1420908,
+      "edgeCount": 1674,
+      "min": [
+        -1.4968,
+        -0.0359,
+        -1.2879
+      ],
+      "max": [
+        -1.2969,
+        0.3995,
+        0.0566
+      ]
+    },
+    {
+      "name": "coverL",
+      "positionOffset": 1427604,
+      "positionCount": 3900,
+      "indexOffset": 1443204,
+      "indexCount": 7776,
+      "edgeOffset": 1474308,
+      "edgeCount": 2154,
+      "min": [
+        1.2965,
+        -0.0371,
+        -1.2924
+      ],
+      "max": [
+        1.4968,
+        0.3981,
+        0.052
+      ]
+    },
+    {
+      "name": "earCoverR",
+      "positionOffset": 1482924,
+      "positionCount": 804,
+      "indexOffset": 1486140,
+      "indexCount": 1596,
+      "edgeOffset": 1492524,
+      "edgeCount": 642,
+      "min": [
+        -1.4965,
+        -0.7618,
+        -1.9966
+      ],
+      "max": [
+        -1.3015,
+        0.2957,
+        -1.3029
+      ]
+    },
+    {
+      "name": "earCoverL",
+      "positionOffset": 1495092,
+      "positionCount": 804,
+      "indexOffset": 1498308,
+      "indexCount": 1596,
+      "edgeOffset": 1504692,
+      "edgeCount": 642,
+      "min": [
+        1.3017,
+        -0.7661,
+        -2.0013
+      ],
+      "max": [
+        1.496,
+        0.2929,
+        -1.3111
+      ]
+    }
+  ]
+}
