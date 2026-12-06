@@ -17,26 +17,26 @@ export function StudioEnvironment() {
 
     // 顶部主柔光箱（勾勒镜框上沿与镜片连续银白高光带）
     const topSoftbox = new THREE.Mesh(
-      new THREE.PlaneGeometry(20, 2.2),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(1.55, 2.15, 3.5), side: THREE.DoubleSide }),
+      new THREE.PlaneGeometry(22, 4.2),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(6.2, 6.5, 7.2), side: THREE.DoubleSide }),
     );
-    topSoftbox.position.set(0, 7.2, 1.8);
+    topSoftbox.position.set(0, 6.8, 2.6);
     topSoftbox.rotation.x = Math.PI / 2.15;
     envScene.add(topSoftbox);
 
     // 前上方细长高光灯条（在黑曜石钢琴漆眉梁与蓝宝石镜片上拉出徕卡级锐利银线）
     const heroSpecularStrip = new THREE.Mesh(
-      new THREE.PlaneGeometry(15, 0.34),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(4.2, 5.4, 7.8), side: THREE.DoubleSide }),
+      new THREE.PlaneGeometry(16, 0.85),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(9.5, 10.0, 11.2), side: THREE.DoubleSide }),
     );
-    heroSpecularStrip.position.set(-1.1, 3.8, 6.8);
+    heroSpecularStrip.position.set(-0.8, 4.4, 6.2);
     heroSpecularStrip.lookAt(0, 0, 0);
     envScene.add(heroSpecularStrip);
 
     // 左侧冷调蓝宝石轮廓光带（呼应 OpenBear 官网蓝白极光）
     const leftRim = new THREE.Mesh(
       new THREE.PlaneGeometry(14, 4.8),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(2.1, 3.4, 6.4), side: THREE.DoubleSide }),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 2.4, 4.8), side: THREE.DoubleSide }),
     );
     leftRim.position.set(-7.2, 2.4, 3.8);
     leftRim.lookAt(0, 0, 0);
@@ -216,57 +216,28 @@ export function createBatteryTexture(): THREE.CanvasTexture {
  */
 export function createLensHudTexture(): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
-  canvas.width = 1024;
-  canvas.height = 640;
+  canvas.width = 512;
+  canvas.height = 320;
   const ctx = canvas.getContext("2d")!;
-  ctx.clearRect(0, 0, 1024, 640);
+  ctx.clearRect(0, 0, 512, 320);
 
-  const cx = 512;
-  const cy = 320;
+  const cx = 256;
+  const cy = 160;
 
-  // 光波导衍射微网格淡渐变基底
-  const glow = ctx.createRadialGradient(cx, cy, 12, cx, cy, 240);
-  glow.addColorStop(0, "rgba(56, 189, 248, 0.14)");
-  glow.addColorStop(0.55, "rgba(59, 130, 246, 0.05)");
-  glow.addColorStop(1, "rgba(14, 165, 233, 0)");
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, 1024, 640);
-
-  ctx.strokeStyle = "rgba(125, 211, 252, 0.14)";
-  ctx.lineWidth = 1;
-  for (let x = cx - 210; x <= cx + 210; x += 30) {
-    ctx.beginPath();
-    ctx.moveTo(x, cy - 110);
-    ctx.lineTo(x, cy + 110);
-    ctx.stroke();
-  }
-
-  // 双侧测距弧与刻度线
-  ctx.strokeStyle = "rgba(125, 211, 252, 0.78)";
-  ctx.lineWidth = 2.4;
+  ctx.strokeStyle = "rgba(165, 198, 255, 0.55)";
+  ctx.lineWidth = 1.6;
   ctx.beginPath();
-  ctx.arc(cx, cy, 132, -0.56, 0.56);
+  ctx.arc(cx, cy, 66, -0.55, 0.55);
   ctx.stroke();
   ctx.beginPath();
-  ctx.arc(cx, cy, 132, Math.PI - 0.56, Math.PI + 0.56);
+  ctx.arc(cx, cy, 66, Math.PI - 0.55, Math.PI + 0.55);
   ctx.stroke();
-
-  ctx.strokeStyle = "rgba(186, 230, 253, 0.42)";
-  ctx.lineWidth = 1.5;
-  ctx.setLineDash([6, 8]);
-  ctx.beginPath();
-  ctx.arc(cx, cy, 162, -0.42, 0.42);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(cx, cy, 162, Math.PI - 0.42, Math.PI + 0.42);
-  ctx.stroke();
-  ctx.setLineDash([]);
 
   // 四角微准星
-  const s = 64;
-  const l = 20;
-  ctx.strokeStyle = "rgba(224, 242, 254, 0.92)";
-  ctx.lineWidth = 2.8;
+  const s = 34;
+  const l = 10;
+  ctx.strokeStyle = "rgba(224, 238, 255, 0.72)";
+  ctx.lineWidth = 1.8;
   ctx.beginPath();
   ctx.moveTo(cx - s, cy - s + l);
   ctx.lineTo(cx - s, cy - s);
@@ -282,30 +253,13 @@ export function createLensHudTexture(): THREE.CanvasTexture {
   ctx.lineTo(cx + s, cy + s - l);
   ctx.stroke();
 
-  // 中心微锁定点与地平线刻度
-  ctx.fillStyle = "rgba(186, 230, 253, 0.95)";
-  ctx.beginPath();
-  ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = "rgba(125, 211, 252, 0.5)";
-  ctx.lineWidth = 1.6;
-  ctx.beginPath();
-  ctx.moveTo(cx - 34, cy);
-  ctx.lineTo(cx - 14, cy);
-  ctx.moveTo(cx + 14, cy);
-  ctx.lineTo(cx + 34, cy);
-  ctx.stroke();
-
-  ctx.fillStyle = "rgba(224, 242, 254, 0.9)";
-  ctx.font = "600 22px ui-monospace, SFMono-Regular, Menlo, monospace";
+  ctx.fillStyle = "rgba(191, 219, 254, 0.78)";
+  ctx.font = "600 13px ui-monospace, SFMono-Regular, Menlo, monospace";
   ctx.textAlign = "center";
-  ctx.fillText("PATH CLEAR · 2.4M", cx, cy + 178);
-  ctx.fillStyle = "rgba(125, 211, 252, 0.72)";
-  ctx.font = "500 17px ui-monospace, SFMono-Regular, Menlo, monospace";
-  ctx.fillText("68° FOV · I2S SPATIAL", cx, cy - 166);
+  ctx.fillText("NAV · 2.4M CLEAR", cx, cy + 94);
 
   const texture = new THREE.CanvasTexture(canvas);
-  texture.anisotropy = 8;
+  texture.anisotropy = 4;
   texture.colorSpace = THREE.SRGBColorSpace;
   return texture;
 }

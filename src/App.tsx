@@ -1,8 +1,7 @@
-import { ArrowUpRight, ChevronDown, Download, Layers } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Layers } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { ParticleField } from "./components/particle-field";
 import {
-  CAD_STRUCTURAL_PARTS,
   GLASSES_ASSETS,
   HARDWARE_MODULES,
   LAB_RECORDS,
@@ -367,49 +366,6 @@ export function App() {
                       />
                     </div>
                     <span className="bom-row__price">{mod.price[locale]}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="cad-pack-card obsidian-card">
-              <div className="cad-pack__header">
-                <div className="cad-pack__intro">
-                  <span className="section-eyebrow">{copy.cadPackEyebrow}</span>
-                  <h3 className="bom-table__title">{copy.cadPackTitle}</h3>
-                  <p className="cad-pack__desc">{copy.cadPackDesc}</p>
-                </div>
-                <div className="cad-pack__actions">
-                  <button
-                    type="button"
-                    className="cad-pack__ghost-btn"
-                    onClick={() => {
-                      setVeilCovered(false);
-                      setDeconstructed(true);
-                      window.scrollTo({ top: 0, behavior: "smooth" });
-                    }}
-                  >
-                    <Layers size={14} />
-                    <span>{copy.cadInspectBtn}</span>
-                  </button>
-                  <a
-                    href="/downloads/lumen-omiglass-stl-pack.zip"
-                    download="lumen-omiglass-stl-pack.zip"
-                    className="cad-pack__primary-btn"
-                  >
-                    <Download size={14} />
-                    <span>{copy.cadDownloadBtn}</span>
-                  </a>
-                </div>
-              </div>
-
-              <div className="cad-pack__grid">
-                {CAD_STRUCTURAL_PARTS.map((part) => (
-                  <div key={part.code} className="cad-part-item">
-                    <span className="cad-part-item__code">{part.code}</span>
-                    <strong className="cad-part-item__name">{part.name[locale]}</strong>
-                    <span className="cad-part-item__file">{part.file}</span>
-                    <span className="cad-part-item__spec">{part.spec}</span>
                   </div>
                 ))}
               </div>

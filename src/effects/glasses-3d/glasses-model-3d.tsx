@@ -11,14 +11,12 @@ import {
   GLOW_BLUE,
   GLOW_WHITE,
   clampSurfaceHdr,
-  createCadEdgeMaterial,
   createGlowMaterial,
   createLightStripMaterial,
   setGlow,
 } from "./tech-light";
 import {
   CAMERA_ANCHOR,
-  FRONT_TILT_X,
   LENS_CENTER,
   LENS_PLANE_Z,
   SENSOR_ANCHOR,
@@ -30,13 +28,6 @@ import { OMIGLASS_EXPLODE_OFFSETS, OmiGlassFrame, type OmiGlassFrameState } from
 
 export const MODEL_ROOT_OFFSET: readonly [number, number, number] = [0, 0.02, 0.42];
 
-export type ScanWaveState = {
-  active: number;
-  planeOffset: number;
-  center: THREE.Vector3;
-  right: THREE.Vector3;
-};
-
 export type ModuleExplodeRigItem = {
   base: readonly [number, number, number];
   delta: readonly [number, number, number];
@@ -46,8 +37,8 @@ export type ModuleExplodeRigItem = {
 
 export const MODULE_EXPLODE_RIG: Record<string, ModuleExplodeRigItem> = {
   camera: {
-    base: [-1.2695, 0.2225, 0.7],
-    delta: [-0.26, 0.22, 0.82],
+    base: [-1.29, 0.362, 0.72],
+    delta: [-0.28, 0.24, 0.82],
     pinOffset: [0.02, 0.22, 0.1],
     accent: "#9ec5ff",
   },
@@ -89,11 +80,10 @@ type GlassesModel3DProps = {
   onToggleFrameClick?: () => void;
   ignite?: number;
   igniteRef?: { current: number };
-  scanStateRef?: { current: ScanWaveState };
 };
 
-const SOLID_OBSIDIAN_COLOR = new THREE.Color("#090c13");
-const SOLID_GRAPHITE_COLOR = new THREE.Color("#1f2632");
+const SOLID_OBSIDIAN_COLOR = new THREE.Color("#0c0f16");
+const SOLID_GRAPHITE_COLOR = new THREE.Color("#2a303b");
 const XRAY_QUARTZ_COLOR = new THREE.Color("#5674a6");
 const SOLID_EMISSIVE = new THREE.Color("#03050a");
 const XRAY_EMISSIVE = new THREE.Color("#13274c");
@@ -110,7 +100,6 @@ export function GlassesModel3D({
   onToggleFrameClick,
   ignite = 1,
   igniteRef,
-  scanStateRef,
 }: GlassesModel3DProps) {
   const rootRef = useRef<THREE.Group>(null);
   const internalsGroupRef = useRef<THREE.Group>(null);
@@ -128,61 +117,39 @@ export function GlassesModel3D({
   /** 真实镜架材质：黑曜石枪灰清漆机身 + 石墨钛拉丝外盖板，透视态平滑化作烟熏蓝水晶 */
   const frameMats = useMemo(() => {
     const body = new THREE.MeshPhysicalMaterial({
-      color: "#090c13",
+      color: "#0b0e14",
       emissive: "#03050a",
       emissiveIntensity: 0.08,
-      metalness: 0.68,
-      roughness: 0.23,
+      metalness: 0.55,
+      roughness: 0.2,
       clearcoat: 1,
-      clearcoatRoughness: 0.08,
-      iridescence: 0.16,
-      iridescenceIOR: 1.38,
-      envMapIntensity: 1.45,
+      clearcoatRoughness: 0.07,
+      envMapIntensity: 1.9,
       side: THREE.DoubleSide,
     });
     const accent = new THREE.MeshPhysicalMaterial({
-      color: "#1f2632",
+      color: "#2a303b",
       emissive: "#03050a",
       emissiveIntensity: 0.06,
-      metalness: 0.9,
-      roughness: 0.28,
-      clearcoat: 0.45,
-      clearcoatRoughness: 0.22,
-      envMapIntensity: 1.35,
-      side: THREE.DoubleSide,
-    });
-    const lens = new THREE.MeshPhysicalMaterial({
-      color: "#050b18",
-      emissive: "#040a18",
-      emissiveIntensity: 0.12,
-      metalness: 0.08,
-      roughness: 0.08,
-      clearcoat: 0.85,
-      clearcoatRoughness: 0.08,
-      specularIntensity: 0.72,
-      iridescence: 0.88,
-      iridescenceIOR: 1.44,
-      iridescenceThicknessRange: [190, 540],
-      envMapIntensity: 1.65,
-      transparent: true,
-      opacity: 0.78,
-      depthWrite: false,
+      metalness: 0.88,
+      roughness: 0.34,
+      clearcoat: 0.35,
+      clearcoatRoughness: 0.3,
+      envMapIntensity: 1.3,
       side: THREE.DoubleSide,
     });
     clampSurfaceHdr(body);
     clampSurfaceHdr(accent);
-    clampSurfaceHdr(lens);
-    return { body, accent, lens };
+    return { body, accent };
   }, []);
 
   const lightMats = useMemo(
     () => ({
-      brow: createLightStripMaterial({ mode: "center", intensity: 2.55 }),
-      templeRight: createLightStripMaterial({ mode: "linear", intensity: 2.35, phase: 0 }),
-      templeLeft: createLightStripMaterial({ mode: "linear", intensity: 2.35, phase: 0.5 }),
+      brow: createLightStripMaterial({ mode: "center", intensity: 2.1 }),
+      templeRight: createLightStripMaterial({ mode: "linear", intensity: 1.75, phase: 0 }),
+      templeLeft: createLightStripMaterial({ mode: "linear", intensity: 1.75, phase: 0.5 }),
       camRing: createGlowMaterial(),
       statusDot: createGlowMaterial(),
-      cadEdge: createCadEdgeMaterial(),
     }),
     [],
   );
@@ -211,8 +178,8 @@ export function GlassesModel3D({
   const geometries = useMemo(() => {
     // 右镜腿内部沉金柔性排线与跨眉梁供电线
     const rightBusCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-1.27, 0.22, 0.68),
-      new THREE.Vector3(-1.34, 0.24, 0.46),
+      new THREE.Vector3(-1.29, 0.33, 0.7),
+      new THREE.Vector3(-1.34, 0.28, 0.5),
       new THREE.Vector3(-1.37, 0.27, 0.05),
       new THREE.Vector3(-1.43, 0.27, -0.6),
       new THREE.Vector3(-1.48, 0.25, -1.2),
@@ -230,12 +197,12 @@ export function GlassesModel3D({
     ]);
     const browPowerTube = new THREE.TubeGeometry(browPowerCurve, 52, 0.0065, 6, false);
 
-    const browLight = new THREE.TubeGeometry(createBrowCurve(0.0062), 220, 0.0058, 12, false);
-    const browGroove = new THREE.TubeGeometry(createBrowCurve(-0.0025), 220, 0.0078, 10, false);
-    const rightTempleLight = new THREE.TubeGeometry(createTempleStripCurve(-1, 0.0062), 120, 0.0054, 10, false);
-    const leftTempleLight = new THREE.TubeGeometry(createTempleStripCurve(1, 0.0062), 120, 0.0054, 10, false);
-    const rightTempleGroove = new THREE.TubeGeometry(createTempleStripCurve(-1, -0.0025), 120, 0.0075, 8, false);
-    const leftTempleGroove = new THREE.TubeGeometry(createTempleStripCurve(1, -0.0025), 120, 0.0075, 8, false);
+    const browLight = new THREE.TubeGeometry(createBrowCurve(0.0026), 220, 0.0036, 10, false);
+    const browGroove = new THREE.TubeGeometry(createBrowCurve(-0.0018), 220, 0.0066, 10, false);
+    const rightTempleLight = new THREE.TubeGeometry(createTempleStripCurve(-1, 0.0014), 120, 0.0034, 8, false);
+    const leftTempleLight = new THREE.TubeGeometry(createTempleStripCurve(1, 0.0014), 120, 0.0034, 8, false);
+    const rightTempleGroove = new THREE.TubeGeometry(createTempleStripCurve(-1, -0.0026), 120, 0.006, 8, false);
+    const leftTempleGroove = new THREE.TubeGeometry(createTempleStripCurve(1, -0.0026), 120, 0.006, 8, false);
 
     return {
       rightLens: createLensGeometry(-1),
@@ -314,9 +281,8 @@ export function GlassesModel3D({
       }
     };
 
-    updateShellMaterial(frameMats.body, SOLID_OBSIDIAN_COLOR, 0.68, 0.23);
-    updateShellMaterial(frameMats.accent, SOLID_GRAPHITE_COLOR, 0.9, 0.28);
-    frameMats.lens.opacity = THREE.MathUtils.lerp(0.78, 0.34, xr);
+    updateShellMaterial(frameMats.body, SOLID_OBSIDIAN_COLOR, 0.55, 0.2);
+    updateShellMaterial(frameMats.accent, SOLID_GRAPHITE_COLOR, 0.88, 0.34);
 
     // 真实结构件拆解位移：前框 / 双镜腿上的导光条、镜头、镜片随所属零件同步平移
     frameStateRef.current.explode = e;
@@ -351,29 +317,14 @@ export function GlassesModel3D({
       mat.uniforms.uDim.value = lightDim;
     }
     const breath = 0.5 + 0.5 * Math.sin(t * 1.6);
-    setGlow(lightMats.camRing, GLOW_BLUE, camIg * (1.95 + 0.85 * breath + pulseEnergy * 1.4) * lightDim);
+    setGlow(lightMats.camRing, GLOW_BLUE, camIg * (1.25 + 0.55 * breath + pulseEnergy * 1.1) * lightDim);
     setGlow(
       lightMats.statusDot,
       GLOW_WHITE,
-      camIg * (1.65 + 0.95 * (0.5 + 0.5 * Math.sin(t * 0.9))) * lightDim,
+      camIg * (0.8 + 0.7 * (0.5 + 0.5 * Math.sin(t * 0.9))) * lightDim,
     );
     if (camLensMatRef.current) {
-      camLensMatRef.current.emissiveIntensity = (0.18 + pulseEnergy * 0.55) * (0.3 + 0.7 * camIg);
-    }
-
-    const edgeU = lightMats.cadEdge.uniforms;
-    edgeU.uXray.value = xr;
-    edgeU.uIgnite.value = ig;
-    edgeU.uPulse.value = pulseEnergy;
-    edgeU.uTime.value = t;
-    if (scanStateRef) {
-      edgeU.uScanActive.value = scanStateRef.current.active;
-      edgeU.uPlaneOffset.value = scanStateRef.current.planeOffset;
-      edgeU.uScanCenter.value.copy(scanStateRef.current.center);
-      edgeU.uScanRight.value.copy(scanStateRef.current.right);
-    } else {
-      edgeU.uScanActive.value = 0;
-      edgeU.uPlaneOffset.value = 40;
+      camLensMatRef.current.emissiveIntensity = (0.1 + pulseEnergy * 0.5) * (0.3 + 0.7 * camIg);
     }
 
     if (rootRef.current) {
@@ -446,7 +397,7 @@ export function GlassesModel3D({
 
     if (hudPlaneRef.current && hudPlaneRef.current.material instanceof THREE.MeshBasicMaterial) {
       hudPlaneRef.current.material.opacity =
-        (0.38 + pulseEnergy * 0.45 + Math.sin(t * 2.1) * 0.04) * camIg;
+        (0.2 + pulseEnergy * 0.4 + Math.sin(t * 2.1) * 0.03) * camIg;
     }
   });
 
@@ -483,7 +434,6 @@ export function GlassesModel3D({
           stateRef={frameStateRef}
           bodyMaterial={frameMats.body}
           accentMaterial={frameMats.accent}
-          edgeMaterial={lightMats.cadEdge}
         />
 
         <group ref={frontAttachRef}>
@@ -493,73 +443,65 @@ export function GlassesModel3D({
           </mesh>
           <mesh geometry={geometries.browLight} material={lightMats.brow} renderOrder={9} />
 
-          {/* 右前框 9.15mm 真实 CAD 通孔：全密封消光镜筒 + 枪灰法兰 + 呼吸光环 + 蓝宝石凸透镜组 */}
-          <group position={CAMERA_ANCHOR} rotation={[FRONT_TILT_X, 0, 0]}>
-            <mesh position={[0, 0, -0.044]} rotation={[Math.PI / 2, 0, 0]} renderOrder={6}>
-              <cylinderGeometry args={[0.0805, 0.0805, 0.088, 48, 1, true]} />
-              <meshStandardMaterial color="#05080f" metalness={0.65} roughness={0.42} side={THREE.DoubleSide} />
-            </mesh>
-            <mesh position={[0, 0, -0.086]} renderOrder={6}>
-              <circleGeometry args={[0.0805, 40]} />
-              <meshStandardMaterial color="#03050a" metalness={0.3} roughness={0.6} side={THREE.DoubleSide} />
-            </mesh>
+          {/* 右前桩头：OV2640 同心多环镜头窗（枪灰外圈 + 呼吸光环 + 抛光切边 + 蓝宝石镜面） */}
+          <group position={CAMERA_ANCHOR} scale={0.78}>
             <mesh renderOrder={7}>
-              <ringGeometry args={[0.068, 0.084, 64]} />
-              <meshStandardMaterial color="#232a36" metalness={0.92} roughness={0.28} side={THREE.DoubleSide} />
+              <ringGeometry args={[0.0505, 0.06, 48]} />
+              <meshStandardMaterial color="#262c38" metalness={0.9} roughness={0.32} side={THREE.DoubleSide} />
             </mesh>
-            <mesh position={[0, 0, 0.0008]} material={lightMats.camRing} renderOrder={9}>
-              <ringGeometry args={[0.0602, 0.0672, 64]} />
+            <mesh position={[0, 0, 0.0004]} material={lightMats.camRing} renderOrder={9}>
+              <ringGeometry args={[0.0468, 0.0502, 48]} />
             </mesh>
-            <mesh position={[0, 0, 0.0005]} renderOrder={7}>
-              <ringGeometry args={[0.045, 0.0598, 64]} />
+            <mesh position={[0, 0, 0.0002]} renderOrder={7}>
+              <ringGeometry args={[0.037, 0.0465, 48]} />
               <meshStandardMaterial
-                color="#cbd5e1"
+                color="#c3ccda"
                 metalness={0.95}
-                roughness={0.22}
-                envMapIntensity={1.25}
+                roughness={0.24}
+                envMapIntensity={1.3}
                 side={THREE.DoubleSide}
               />
             </mesh>
-            <mesh position={[0, 0, -0.001]} renderOrder={7}>
-              <circleGeometry args={[0.0455, 48]} />
+            <mesh position={[0, 0, -0.0005]} renderOrder={7}>
+              <circleGeometry args={[0.037, 40]} />
               <meshPhysicalMaterial color="#03050a" metalness={0.2} roughness={0.1} clearcoat={1} clearcoatRoughness={0.1} />
             </mesh>
-            <mesh position={[0, 0, 0.002]} scale={[1, 1, 0.32]} renderOrder={8}>
-              <sphereGeometry args={[0.038, 36, 24]} />
+            <mesh position={[0, 0, 0.0015]} scale={[1, 1, 0.3]} renderOrder={8}>
+              <sphereGeometry args={[0.024, 32, 24]} />
               <meshPhysicalMaterial
                 ref={camLensMatRef}
-                color="#081633"
-                emissive="#38bdf8"
-                emissiveIntensity={0.18}
+                color="#07122a"
+                emissive="#2f6fd8"
+                emissiveIntensity={0.1}
                 metalness={0.15}
-                roughness={0.06}
+                roughness={0.1}
                 clearcoat={1}
-                clearcoatRoughness={0.06}
+                clearcoatRoughness={0.1}
                 iridescence={1}
-                iridescenceIOR={1.52}
-                envMapIntensity={1.45}
+                iridescenceIOR={1.5}
+                envMapIntensity={1.5}
               />
             </mesh>
           </group>
 
           {/* 左前桩头：环境光传感窗 + 居中状态呼吸点 */}
-          <group position={SENSOR_ANCHOR} rotation={[FRONT_TILT_X, 0, 0]}>
+          <group position={SENSOR_ANCHOR} scale={0.78}>
             <mesh renderOrder={7}>
-              <ringGeometry args={[0.034, 0.046, 48]} />
+              <ringGeometry args={[0.03, 0.04, 40]} />
               <meshStandardMaterial
                 color="#c3ccda"
                 metalness={0.95}
-                roughness={0.24}
-                envMapIntensity={1.25}
+                roughness={0.26}
+                envMapIntensity={1.3}
                 side={THREE.DoubleSide}
               />
             </mesh>
             <mesh position={[0, 0, 0.0005]} renderOrder={7}>
-              <circleGeometry args={[0.034, 36]} />
+              <circleGeometry args={[0.03, 32]} />
               <meshPhysicalMaterial color="#04070e" metalness={0.2} roughness={0.12} clearcoat={1} clearcoatRoughness={0.1} />
             </mesh>
-            <mesh position={[0, 0, 0.0016]} material={lightMats.statusDot} renderOrder={9}>
-              <circleGeometry args={[0.0085, 24]} />
+            <mesh position={[0, 0, 0.0012]} material={lightMats.statusDot} renderOrder={9}>
+              <circleGeometry args={[0.0065, 24]} />
             </mesh>
           </group>
         </group>
@@ -582,15 +524,34 @@ export function GlassesModel3D({
       {/* ==================== 2. 幻彩镀膜烟熏镜片（贴合真实镜框开口）+ 右眼波导 HUD ==================== */}
       <group ref={lensAttachRef} renderOrder={5} onClick={handleFrameClick}>
         {[geometries.rightLens, geometries.leftLens].map((lensGeo, idx) => (
-          <mesh key={`lens-${idx}`} geometry={lensGeo} material={frameMats.lens} />
+          <mesh key={`lens-${idx}`} geometry={lensGeo}>
+            <meshPhysicalMaterial
+              color="#060d1c"
+              emissive="#040a18"
+              emissiveIntensity={0.1}
+              metalness={0.06}
+              roughness={0.1}
+              clearcoat={0.5}
+              clearcoatRoughness={0.14}
+              specularIntensity={0.55}
+              iridescence={0.65}
+              iridescenceIOR={1.45}
+              iridescenceThicknessRange={[180, 520]}
+              envMapIntensity={1.6}
+              transparent
+              opacity={0.46}
+              depthWrite={false}
+              side={THREE.DoubleSide}
+            />
+          </mesh>
         ))}
 
         <mesh ref={hudPlaneRef} position={[LENS_CENTER[0], LENS_CENTER[1], LENS_PLANE_Z + 0.014]}>
-          <planeGeometry args={[0.54, 0.34]} />
+          <planeGeometry args={[0.5, 0.31]} />
           <meshBasicMaterial
             map={textures.hud}
             transparent
-            opacity={0.38}
+            opacity={0.24}
             blending={THREE.AdditiveBlending}
             depthWrite={false}
             side={THREE.DoubleSide}

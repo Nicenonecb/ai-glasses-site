@@ -21,23 +21,23 @@ const RIGHT_LENS_LOOP: ReadonlyArray<readonly [number, number]> = [
   [-1.148, 0.053], [-1.13, -0.007],
 ];
 
-/** 眉梁导光条平滑解析采样：贴合真实前框上沿曲率与 9.2° 前倾平面，消除离散采样阶梯 */
-function evalSmoothBrowPoint(x: number): [number, number, number] {
-  const ax = Math.abs(x);
-  const arch = Math.sin(Math.min(1, ax / 0.78) * (Math.PI * 0.5));
-  const outerDrop = Math.max(0, (ax - 0.78) / 0.34);
-  const y = 0.3365 + 0.0785 * arch * arch - 0.0175 * outerDrop * outerDrop;
-  const z = 0.8024 + (y - 0.3365) * 0.1612;
-  return [x, y, z];
+/** 眉梁导光条：前框上缘下 0.048 处的前表面 [x, y, z]（右半，左半镜像） */
+const BROW_SAMPLES: ReadonlyArray<readonly [number, number, number]> = [
+  [-1.16, 0.3792, 0.8093], [-1.12, 0.3842, 0.8101], [-1.04, 0.3923, 0.8114], [-0.96, 0.3982, 0.8123],
+  [-0.88, 0.4021, 0.813], [-0.8, 0.4039, 0.8132], [-0.72, 0.4036, 0.8132], [-0.64, 0.4012, 0.8128],
+  [-0.56, 0.3967, 0.8121], [-0.48, 0.3901, 0.811], [-0.4, 0.3815, 0.8096], [-0.32, 0.3706, 0.8079],
+  [-0.24, 0.3577, 0.8058], [-0.16, 0.3425, 0.8033], [-0.08, 0.3289, 0.8011], [0, 0.3244, 0.8004],
+];
+
+/** 右前桩头镜头窗（前框外上角实体块中心）与左侧对称传感窗 */
+export const CAMERA_ANCHOR: readonly [number, number, number] = [-1.29, 0.362, 0.8075];
+export const SENSOR_ANCHOR: readonly [number, number, number] = [1.29, 0.362, 0.8075];
+
+/** 镜腿外侧平面：|x_outer|(z) ≈ 1.4578 - 0.095 z，中线 y≈0.178 */
+const TEMPLE_STRIP_Y = 0.178;
+function templeOuterX(z: number): number {
+  return 1.4578 - 0.095 * z;
 }
-
-/** 真实 CAD 前框 9.15mm 圆形镜头通孔圆心（r = 0.0815）与左侧对称传感窗锚点及前倾法向角 */
-export const CAMERA_ANCHOR: readonly [number, number, number] = [-1.2695, 0.2225, 0.7885];
-export const SENSOR_ANCHOR: readonly [number, number, number] = [1.2695, 0.2225, 0.7895];
-export const FRONT_TILT_X = 0.1606;
-
-/** 镜腿外壳（legR/legL）真实外侧面精确采样 [z, |x_outer|]，确保导光条全程外露不被遮挡 */
-const TEMPLE_STRIP_Y = 0.182;
 
 export function createLensGeometry(side: -1 | 1, grow = 0.014, bulge = 0.01): THREE.BufferGeometry {
   const [cx, cy] = LENS_CENTER;
@@ -67,29 +67,21 @@ export function createLensGeometry(side: -1 | 1, grow = 0.014, bulge = 0.01): TH
   return geometry;
 }
 
-/** 眉梁导光条曲线；normalOffset 沿前框真实前倾法线 (0, -0.16, 0.987) 偏移，彻底杜绝穿模 */
-export function createBrowCurve(normalOffset: number): THREE.CatmullRomCurve3 {
-  const ny = -0.16 * normalOffset;
-  const nz = 0.987 * normalOffset;
-  const points: THREE.Vector3[] = [];
-  const steps = 40;
-  for (let i = 0; i <= steps; i += 1) {
-    const x = -1.1 + (2.2 * i) / steps;
-    const [bx, by, bz] = evalSmoothBrowPoint(x);
-    points.push(new THREE.Vector3(bx, by + ny, bz + nz));
-  }
-  return new THREE.CatmullRomCurve3(points);
+/** 眉梁导光条曲线；zOffset 为相对前表面的 +z 偏移 */
+export function createBrowCurve(zOffset: number): THREE.CatmullRomCurve3 {
+  const right = BROW_SAMPLES.map(([x, y, z]) => new THREE.Vector3(x, y, z + zOffset));
+  const left = BROW_SAMPLES.slice(0, -1)
+    .reverse()
+    .map(([x, y, z]) => new THREE.Vector3(-x, y, z + zOffset));
+  return new THREE.CatmullRomCurve3([...right, ...left]);
 }
 
-/** 镜腿外侧导光槽曲线；outward 为相对真实外侧面向外的偏移 */
+/** 镜腿外侧导光槽曲线；outward 为相对外侧平面向外的偏移（负值即嵌入） */
 export function createTempleStripCurve(side: -1 | 1, outward: number): THREE.CatmullRomCurve3 {
-  // 真实镜腿外侧面为平滑线性外扩平面（z=-0.04 处 1.464 → z=-1.30 处 1.5742）
   const points: THREE.Vector3[] = [];
-  for (let i = 0; i <= 16; i += 1) {
-    const t = i / 16;
-    const z = -0.05 - 1.25 * t;
-    const absX = 1.4645 + 0.1102 * t;
-    points.push(new THREE.Vector3(side * (absX + outward), TEMPLE_STRIP_Y, z));
+  for (let i = 0; i <= 12; i += 1) {
+    const z = -0.07 - (1.08 * i) / 12;
+    points.push(new THREE.Vector3(side * (templeOuterX(z) + outward), TEMPLE_STRIP_Y, z));
   }
   return new THREE.CatmullRomCurve3(points);
 }

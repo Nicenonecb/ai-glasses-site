@@ -14,7 +14,6 @@ import {
   GlassesModel3D,
   MODEL_ROOT_OFFSET,
   MODULE_EXPLODE_RIG,
-  type ScanWaveState,
 } from "./glasses-model-3d";
 import { StudioEnvironment } from "./studio-env";
 import { playVoicePrompt, stopVoicePrompt } from "../audio/voice-player";
@@ -45,16 +44,16 @@ type Glasses3DStageProps = {
 const SHOWCASE_ORBIT: OrbitState = {
   yaw: -0.42,
   pitch: 0.16,
-  distance: 5.82,
+  distance: 5.95,
   lookX: 0,
 };
 
 /** 开场暗幕下的近距侧逆光机位，揭幕后缓慢环绕拉远至整机展示位 */
 const INTRO_ORBIT: OrbitState = {
-  yaw: -0.82,
-  pitch: 0.1,
-  distance: 5.15,
-  lookX: 0.04,
+  yaw: -1.02,
+  pitch: 0.02,
+  distance: 4.9,
+  lookX: 0.1,
 };
 
 /** 爆炸拆解工程视角（相机靶心右移，使 3D 眼镜平滑左移居中于左侧留白舞台，完全避开右侧抽屉） */
@@ -92,12 +91,6 @@ export function Glasses3DStage({
   const modelGroupRef = useRef<THREE.Group>(null);
   const igniteRef = useRef(0);
   const bloomBoostRef = useRef(0);
-  const scanStateRef = useRef<ScanWaveState>({
-    active: 0,
-    planeOffset: -40,
-    center: new THREE.Vector3(),
-    right: new THREE.Vector3(1, 0, 0),
-  });
 
   const copy = UI_COPY[locale];
   const prompts = AI_VOICE_PROMPTS[locale];
@@ -332,20 +325,20 @@ export function Glasses3DStage({
           antialias: true,
           powerPreference: "high-performance",
           toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 1.18,
+          toneMappingExposure: 1.32,
         }}
       >
         <color attach="background" args={["#050505"]} />
         <fog attach="fog" args={["#050505", 13.5, 27]} />
 
         <StudioEnvironment />
-        <ambientLight intensity={0.42} color="#d8e8ff" />
-        <directionalLight position={[-3.4, 5.2, 6.2]} intensity={1.45} color="#eef5ff" />
-        <directionalLight position={[5.4, 3.8, -3.6]} intensity={1.65} color="#9ec5ff" />
-        <directionalLight position={[-5.8, 2.8, -4.6]} intensity={1.85} color="#60a5fa" />
-        <directionalLight position={[4.8, -1.8, 4.4]} intensity={0.95} color="#bae6fd" />
-        <pointLight position={[-4.6, 2.0, 4.4]} intensity={2.8} color="#38bdf8" distance={18} />
-        <pointLight position={[4.2, -1.0, 4.0]} intensity={1.8} color="#818cf8" distance={16} />
+        <ambientLight intensity={0.55} color="#e2edff" />
+        <directionalLight position={[-3.8, 7.6, 5.8]} intensity={2.7} color="#ffffff" />
+        <directionalLight position={[5.2, 4.4, -3.4]} intensity={1.75} color="#c7dcff" />
+        <directionalLight position={[-5.6, 3.4, -4.8]} intensity={1.65} color="#b4ccff" />
+        <directionalLight position={[5.6, 3.0, -4.6]} intensity={1.45} color="#dce8ff" />
+        <pointLight position={[-4.8, 2.2, 4.2]} intensity={3.2} color="#7aa7ff" distance={18} />
+        <pointLight position={[4.2, -1.2, 4.0]} intensity={2.0} color="#9ec5ff" distance={16} />
 
         <OrbitCameraRig targetRef={orbitTargetRef} veilCovered={veilCovered} />
         {introPhase !== "done" && (
@@ -366,7 +359,6 @@ export function Glasses3DStage({
           target={modelGroupRef}
           igniteRef={igniteRef}
           bloomBoostRef={bloomBoostRef}
-          scanStateRef={scanStateRef}
         />
         <AmbientDepthDust />
 
@@ -381,8 +373,6 @@ export function Glasses3DStage({
             scale={MODEL_SCALE}
             onSelectModule={handleSelectById}
             onToggleFrameClick={handleToggleDeconstruct}
-            igniteRef={igniteRef}
-            scanStateRef={scanStateRef}
           />
         </group>
 

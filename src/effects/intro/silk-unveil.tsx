@@ -5,8 +5,8 @@ import * as THREE from "three";
 import { UI_COPY, type Locale } from "../../data/glasses-data";
 import styles from "./silk-unveil.module.css";
 
-export const INTRO_HOLD_SEC = 1.85;
-const LIFT_SPEED = 0.72;
+export const INTRO_HOLD_SEC = 2.6;
+const LIFT_SPEED = 0.48;
 const VEIL_DISTANCE = 2.2;
 
 const VERTEX_SHADER = /* glsl */ `
@@ -30,21 +30,23 @@ float peelAt(vec2 uv) {
 vec3 drape(vec2 uv) {
   float x = (uv.x - 0.5) * uSize.x;
   float y = (uv.y - 0.5) * uSize.y;
-  float diag = x * 2.6 - y * 1.75;
-  float gust = sin(diag - uTime * 1.65) * 0.055 + sin(diag * 1.9 - uTime * 2.45 + y * 2.1) * 0.024;
-  float drapeWave = sin(x * 4.2 + y * 1.4 - uTime * 0.95) * 0.032;
-  float silkRipple = sin(x * 11.5 - y * 5.2 - uTime * 1.8) * 0.009;
-  float z = gust + drapeWave * (0.4 + 0.6 * (1.0 - uv.y)) + silkRipple;
+  float hang = 0.45 + 0.55 * (1.0 - uv.y);
+  float sway = sin(uTime * 0.85 + uv.y * 2.4) * 0.45;
+  float pleatWave = sin(x * 7.2 + sway + sin(x * 1.7 + uTime * 0.3) * 1.4);
+  float pleat = sign(pleatWave) * pow(abs(pleatWave), 0.65) * 0.05;
+  float fine = sin(x * 23.0 + uTime * 0.7) * 0.003;
+  float wind = sin(x * 2.4 - uTime * 1.5 + y * 1.3) * 0.05 + sin(x * 4.6 + y * 3.1 - uTime * 2.2) * 0.016;
+  float z = (pleat + fine) * hang + wind * (0.35 + 0.65 * (1.0 - uv.y));
 
   vec2 d = uv - uPointer;
   d.x *= uSize.x / uSize.y;
-  z += exp(-dot(d, d) * 18.0) * 0.065;
+  z += exp(-dot(d, d) * 22.0) * 0.05;
 
   float peel = peelAt(uv);
   float arc = sin(peel * PI);
-  z += arc * 0.58 + gust * arc * 3.6;
-  x += peel * peel * uSize.x * 0.62 + arc * 0.1;
-  y += peel * peel * uSize.y * 1.18;
+  z += arc * 0.55 + wind * arc * 4.0 + pleat * arc * 2.0;
+  x += peel * peel * uSize.x * 0.55 + arc * 0.08;
+  y += peel * peel * uSize.y * 1.15;
   return vec3(x, y, z);
 }
 
@@ -92,41 +94,35 @@ void main() {
   if (!gl_FrontFacing) N = -N;
   vec3 T = normalize(vTangentV - N * dot(vTangentV, N));
   vec3 V = normalize(-vViewPos);
-  vec3 base = vec3(0.006, 0.011, 0.026);
+  vec3 base = vec3(0.010, 0.013, 0.027);
 
   vec3 keyDir = normalize(vec3(-0.45, 0.75, 0.55));
   float wrapDiffuse = max(dot(N, keyDir) * 0.7 + 0.3, 0.0);
-  vec3 color = base * wrapDiffuse * 1.45;
+  vec3 color = base * wrapDiffuse * 1.5;
 
-  // OpenBear 风格深海钴蓝 → 冰青极光流光带
-  vec2 centered = (vUv - 0.5) * vec2(uSize.x / max(uSize.y, 0.001), 1.0);
-  float auroraBand = exp(-pow((centered.y * 1.55 + sin(centered.x * 2.1 - uSweep * 2.6) * 0.22), 2.0) * 7.5);
-  color += vec3(0.04, 0.15, 0.44) * auroraBand * 0.24;
+  float verticalFade = 0.55 + 0.45 * smoothstep(0.0, 0.9, vUv.y);
+  color += vec3(0.42, 0.5, 0.72) * satin(T, normalize(keyDir + V), 90.0, 10.0) * 0.055 * verticalFade;
 
-  vec3 sweepPos = vec3((mix(-0.58, 0.58, uSweep) + (uPointer.x - 0.5) * 0.2) * uSize.x, 0.18, -1.25);
+  vec3 sweepPos = vec3((mix(-0.62, 0.62, uSweep) + (uPointer.x - 0.5) * 0.18) * uSize.x, 0.22, -1.25);
   vec3 toSweep = sweepPos - vViewPos;
-  float falloff = 1.0 / (1.0 + dot(toSweep.xy, toSweep.xy) * 1.55);
+  float falloff = 1.0 / (1.0 + dot(toSweep.xy, toSweep.xy) * 1.1);
   vec3 sweepH = normalize(normalize(toSweep) + V);
-  color += vec3(0.26, 0.64, 1.0) * satin(T, sweepH, 95.0, 14.0) * falloff * 0.17;
-
-  // 声纳波纹微脉冲（呼应“看不见的世界，听得见”，隐约映出幕后全息眼镜轮廓）
-  float r = length(centered);
-  float sonar = exp(-pow((r - fract(uSweep * 0.85) * 0.92) * 28.0, 2.0)) * (1.0 - smoothstep(0.32, 0.92, r));
-  color += vec3(0.22, 0.66, 1.0) * sonar * 0.15;
+  color += vec3(0.78, 0.85, 1.0) * satin(T, sweepH, 110.0, 14.0) * falloff * 0.26 * verticalFade;
 
   float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.0);
-  color += vec3(0.12, 0.42, 0.92) * fresnel * 0.3;
+  color += vec3(0.14, 0.26, 0.85) * fresnel * 0.4;
 
-  float edgeGlow = (1.0 - smoothstep(0.0, 0.008, vUv.y)) + (1.0 - smoothstep(0.0, 0.006, vUv.x));
-  color += vec3(0.42, 0.78, 1.0) * min(edgeGlow, 1.0) * 0.48;
+  float pleatShade = smoothstep(-0.25, 0.35, dot(N, V) - 0.75);
+  color *= 0.7 + 0.3 * pleatShade;
+
+  float hem = (1.0 - smoothstep(0.0, 0.005, vUv.y)) + (1.0 - smoothstep(0.0, 0.0035, vUv.x));
+  color += vec3(0.85, 0.8, 0.66) * min(hem, 1.0) * 0.45;
 
   color *= uLight;
-  color = min(color / (1.0 + color * 1.35), vec3(0.95));
+  color = color / (1.0 + color * 1.6);
   color += (hash(gl_FragCoord.xy) - 0.5) * 0.006;
 
-  // 中央微透薄纱窗口：让底层旋转的冰蓝全息 CAD 眼镜线框隐约透出，彻底告别死黑幕布
-  float sheerWindow = mix(0.8, 0.965, smoothstep(0.14, 0.7, r));
-  float alpha = uOpacity * sheerWindow * (1.0 - smoothstep(0.5, 0.96, vPeel)) * (1.0 - smoothstep(0.82, 1.0, uLift));
+  float alpha = uOpacity * (1.0 - smoothstep(0.55, 0.98, vPeel)) * (1.0 - smoothstep(0.84, 1.0, uLift));
   gl_FragColor = vec4(max(color, 0.0), alpha);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -205,7 +201,7 @@ export function SilkVeil({ lifting, fadeIn, pointer, onAutoLift, onMidway, onDon
       onAutoLift();
     }
     if (lifting) timeline.lift = Math.min(1, timeline.lift + dt * LIFT_SPEED);
-    if (!timeline.midwaySent && timeline.lift > 0.12) {
+    if (!timeline.midwaySent && timeline.lift > 0.3) {
       timeline.midwaySent = true;
       onMidway();
     }
@@ -226,13 +222,13 @@ export function SilkVeil({ lifting, fadeIn, pointer, onAutoLift, onMidway, onDon
     timeline.pointerU += ((pointerNow.x + 1) / 2 - timeline.pointerU) * Math.min(1, dt * 4);
     timeline.pointerV += ((pointerNow.y + 1) / 2 - timeline.pointerV) * Math.min(1, dt * 4);
 
-    const sweepRaw = (time - 0.08) / 1.75;
+    const sweepRaw = (time - 0.15) / 2.5;
     const uniforms = material.uniforms;
     uniforms.uTime.value = time;
     uniforms.uLift.value = timeline.lift;
     uniforms.uSize.value.set(viewWidth * 1.4, viewHeight * 1.4);
     uniforms.uPointer.value.set(timeline.pointerU, timeline.pointerV);
-    uniforms.uLight.value = easeOutCubic(time / 0.95);
+    uniforms.uLight.value = easeOutCubic(time / 1.6);
     uniforms.uSweep.value = sweepRaw < 1 ? THREE.MathUtils.smoothstep(sweepRaw, 0, 1) : sweepRaw;
     if (fadeIn) uniforms.uOpacity.value = easeOutCubic(time / 0.5);
   });
@@ -271,17 +267,13 @@ export function IntroOverlay({ locale, hidden, onSkip }: IntroOverlayProps) {
         if (event.key === "Enter" || event.key === " ") onSkip();
       }}
     >
-      <span className={styles.telemetryPill}>
-        <span className={styles.telemetryDot} aria-hidden="true" />
-        <span>OMIGLASS CAD · SPATIAL ACOUSTIC AI</span>
-      </span>
       <span className={styles.eyebrow}>{copy.veilEyebrow}</span>
       <h1 className={`${styles.title} ${locale === "en" ? styles.titleEn : ""}`}>
         {glyphs.map((glyph, index) => (
           <span
             key={`${glyph}-${index}`}
             className={styles.glyph}
-            style={{ animationDelay: `${0.18 + index * (locale === "zh" ? 0.045 : 0.08)}s` }}
+            style={{ animationDelay: `${0.5 + index * (locale === "zh" ? 0.07 : 0.12)}s` }}
           >
             {glyph}
           </span>

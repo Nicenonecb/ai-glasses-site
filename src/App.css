@@ -875,118 +875,6 @@
   color: #ffffff;
 }
 
-/* ==================== 开源 3D CAD 结构件包卡片 ==================== */
-.cad-pack-card {
-  margin-top: 24px;
-  padding: 32px 34px;
-}
-
-.cad-pack__header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
-  padding-bottom: 24px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.cad-pack__intro {
-  max-width: 640px;
-}
-
-.cad-pack__desc {
-  margin: 10px 0 0;
-  font-size: 13.5px;
-  line-height: 1.65;
-  color: rgba(196, 208, 235, 0.62);
-}
-
-.cad-pack__actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.cad-pack__primary-btn,
-.cad-pack__ghost-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 38px;
-  padding: 0 18px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 500;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.cad-pack__primary-btn {
-  background: linear-gradient(135deg, #e8f1ff 0%, #bae6fd 100%);
-  color: #050811;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 0 24px rgba(56, 189, 248, 0.22);
-}
-
-.cad-pack__primary-btn:hover {
-  transform: translateY(-1px);
-  background: #ffffff;
-}
-
-.cad-pack__ghost-btn {
-  background: rgba(15, 23, 42, 0.65);
-  color: rgba(226, 236, 255, 0.88);
-  border: 1px solid rgba(148, 184, 255, 0.22);
-}
-
-.cad-pack__ghost-btn:hover {
-  background: rgba(30, 46, 78, 0.72);
-  border-color: rgba(148, 184, 255, 0.45);
-}
-
-.cad-pack__grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 22px;
-}
-
-.cad-part-item {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 14px 15px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.022);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.cad-part-item__code {
-  font-family: "SFMono-Regular", Menlo, monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  color: #7dd3fc;
-}
-
-.cad-part-item__name {
-  font-size: 13px;
-  font-weight: 600;
-  color: #f1f5f9;
-}
-
-.cad-part-item__file,
-.cad-part-item__spec {
-  font-family: "SFMono-Regular", Menlo, monospace;
-  font-size: 11px;
-  color: rgba(186, 202, 232, 0.54);
-}
-
 /* ==================== 页脚 ==================== */
 .official-footer {
   position: relative;
@@ -1052,9 +940,6 @@
   .bom-row__bar-wrap {
     display: none;
   }
-  .cad-pack__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 640px) {
@@ -1076,11 +961,5 @@
   .bom-row__idx,
   .bom-row__model {
     display: none;
-  }
-  .cad-pack-card {
-    padding: 22px 18px;
-  }
-  .cad-pack__grid {
-    grid-template-columns: 1fr;
   }
 }

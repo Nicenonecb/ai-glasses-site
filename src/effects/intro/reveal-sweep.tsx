@@ -2,13 +2,12 @@ import { useFrame, useThree } from "@react-three/fiber";
 import type { RefObject } from "react";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import type { ScanWaveState } from "../glasses-3d/glasses-model-3d";
 
-const SWEEP_SEC = 1.45;
-const SWEEP_HALF_SPAN = 1.82;
+const SWEEP_SEC = 1.9;
+const SWEEP_HALF_SPAN = 2.7;
 const HIDDEN_OFFSET = -40;
 const SHOWN_OFFSET = 40;
-const SPARK_COUNT = 260;
+const SPARK_COUNT = 220;
 
 const SHEET_VERTEX = /* glsl */ `
 varying vec2 vUv;
@@ -26,11 +25,11 @@ void main() {
   float x = (vUv.x - 0.5) * 2.0;
   float y = abs(vUv.y - 0.5) * 2.0;
   float flicker = 0.92 + 0.08 * sin(uTime * 61.0 + vUv.y * 40.0);
-  float core = exp(-x * x * 3200.0) * 2.65 * flicker;
-  float halo = exp(-x * x * 140.0) * 0.42 + exp(-abs(x) * 9.0) * 0.08;
-  float trail = x < 0.0 ? exp(x * 4.5) * 0.11 : 0.0;
-  float vfade = pow(1.0 - smoothstep(0.0, 1.0, y), 1.75);
-  vec3 color = vec3(0.86, 0.95, 1.0) * core + vec3(0.22, 0.68, 1.0) * (halo + trail);
+  float core = exp(-x * x * 2600.0) * 3.2 * flicker;
+  float halo = exp(-x * x * 90.0) * 0.32 + exp(-abs(x) * 7.0) * 0.07;
+  float trail = x < 0.0 ? exp(x * 5.0) * 0.06 : 0.0;
+  float vfade = pow(1.0 - smoothstep(0.0, 1.0, y), 1.6);
+  vec3 color = vec3(0.82, 0.91, 1.0) * core + vec3(0.32, 0.52, 1.0) * (halo + trail);
   gl_FragColor = vec4(color * vfade * uIntensity, 1.0);
 }
 `;
@@ -75,7 +74,6 @@ type RevealSweepProps = {
   target: RefObject<THREE.Group | null>;
   igniteRef: { current: number };
   bloomBoostRef: { current: number };
-  scanStateRef?: { current: ScanWaveState };
 };
 
 function easeInOutCubic(value: number): number {
@@ -84,17 +82,10 @@ function easeInOutCubic(value: number): number {
 }
 
 /**
- * 全息蓝图激光锻造：光刃未至处保留全息 CAD 特征线框，光刃掠过瞬间将线框逐层锻造为黑曜石实体机身，
- * 并同步触发眉梁、双镜腿与蓝宝石镜头光环时序点火。
+ * 揭幕后的“光刃成像”：一道竖向冷白光刃沿屏幕横扫，眼镜在光刃身后逐层成像，
+ * 掠过的切面被同步点亮，随后机身光带依次点火、泛光微微膨胀。
  */
-export function RevealSweep({
-  active,
-  delayHide,
-  target,
-  igniteRef,
-  bloomBoostRef,
-  scanStateRef,
-}: RevealSweepProps) {
+export function RevealSweep({ active, delayHide, target, igniteRef, bloomBoostRef }: RevealSweepProps) {
   const { camera, gl } = useThree();
   const plane = useMemo(() => new THREE.Plane(new THREE.Vector3(-1, 0, 0), HIDDEN_OFFSET), []);
   const sheetRef = useRef<THREE.Mesh>(null);
@@ -185,7 +176,7 @@ export function RevealSweep({
       if (!material) return;
       const list = Array.isArray(material) ? material : [material];
       for (const mat of list) {
-        if (s.clipped.has(mat) || mat.userData.skipRevealClip) continue;
+        if (s.clipped.has(mat)) continue;
         mat.clippingPlanes = [plane];
         mat.needsUpdate = true;
         s.clipped.add(mat);
@@ -208,17 +199,10 @@ export function RevealSweep({
     plane.normal.copy(vectors.right).negate();
     plane.constant = vectors.right.dot(vectors.center) + planeOffset;
 
-    const sweeping = active && progress > 0 && progress < 1.12;
+    const sweeping = active && progress > 0 && progress < 1.15;
     const intensity = sweeping
-      ? THREE.MathUtils.smoothstep(progress, 0, 0.1) * (1 - THREE.MathUtils.smoothstep(progress, 0.86, 1.12))
+      ? THREE.MathUtils.smoothstep(progress, 0, 0.12) * (1 - THREE.MathUtils.smoothstep(progress, 0.88, 1.12))
       : 0;
-
-    if (scanStateRef) {
-      scanStateRef.current.center.copy(vectors.center);
-      scanStateRef.current.right.copy(vectors.right);
-      scanStateRef.current.planeOffset = planeOffset;
-      scanStateRef.current.active = intensity;
-    }
 
     vectors.sheetPos.copy(vectors.center).addScaledVector(vectors.right, offset);
     const sheet = sheetRef.current;
@@ -245,12 +229,12 @@ export function RevealSweep({
     const light = lightRef.current;
     if (light) {
       light.position.copy(vectors.sheetPos).addScaledVector(vectors.forward, -1.1).addScaledVector(vectors.up, 0.35);
-      light.intensity = intensity * 16;
+      light.intensity = intensity * 22;
     }
 
-    const igniteT = (s.elapsed - SWEEP_SEC * 0.45) / 1.15;
+    const igniteT = (s.elapsed - SWEEP_SEC * 0.62) / 1.5;
     igniteRef.current = active ? THREE.MathUtils.clamp(igniteT, 0, 1) : 0;
-    const swell = (s.elapsed - SWEEP_SEC * 0.55) / 1.35;
+    const swell = (s.elapsed - SWEEP_SEC * 0.8) / 1.6;
     bloomBoostRef.current = active && swell > 0 && swell < 1 ? Math.sin(Math.PI * swell) : 0;
 
     if (active && !s.finished && igniteT >= 1 && swell >= 1) s.finished = true;
@@ -259,10 +243,10 @@ export function RevealSweep({
   return (
     <>
       <mesh ref={sheetRef} material={sheetMaterial} frustumCulled={false} renderOrder={60} visible={false}>
-        <planeGeometry args={[1.05, 1.65]} />
+        <planeGeometry args={[1.2, 1.9]} />
       </mesh>
       <points ref={sparksRef} geometry={sparkGeometry} material={sparkMaterial} frustumCulled={false} renderOrder={61} />
-      <pointLight ref={lightRef} intensity={0} distance={6} decay={2} color="#bae6fd" />
+      <pointLight ref={lightRef} intensity={0} distance={6} decay={2} color="#e8f1ff" />
     </>
   );
 }

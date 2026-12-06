@@ -264,39 +264,6 @@ export const LAB_RECORDS = [
   },
 ] as const;
 
-export const CAD_STRUCTURAL_PARTS = [
-  {
-    code: "CAD-01",
-    file: "01-front-bezel.stl",
-    name: { zh: "一体式光学前框", en: "Monolithic Front Bezel" },
-    spec: "155.0 × 51.4 × 4.1 mm · 30,122 Tris",
-  },
-  {
-    code: "CAD-02",
-    file: "02-frame-back-v5.stl",
-    name: { zh: "分舱走线内骨骼背框 v5", en: "Internal Routing Chassis v5" },
-    spec: "163.3 × 51.4 × 41.3 mm · 17,046 Tris",
-  },
-  {
-    code: "CAD-03/04",
-    file: "03/04-temple-legs.stl",
-    name: { zh: "左右主镜腿算力与电芯舱", en: "Right & Left Temple Bays" },
-    spec: "116.6 × 66.4 × 13.6 mm · 8,288 Tris",
-  },
-  {
-    code: "CAD-05..08",
-    file: "05..08-covers-ear-tips.stl",
-    name: { zh: "镜腿密封盖板与耳际声学尾盖", en: "Temple & Open-Ear Tip Covers" },
-    spec: "SLA 0.05mm Snap-Fit · 5,514 Tris",
-  },
-  {
-    code: "CAD-09..11",
-    file: "09..11-hinge-wire-covers.stl",
-    name: { zh: "前桩头铰链与跨梁导线护盖", en: "Hinge & Brow Wire Covers" },
-    spec: "Precision Cap Set · 560 Tris",
-  },
-] as const;
-
 export const UI_COPY = {
   zh: {
     navStage: "空间展台",
@@ -347,11 +314,6 @@ export const UI_COPY = {
     bomTableEyebrow: "BILL OF MATERIALS · REV 3.0",
     bomTableTitle: "LUMEN 整机开源物料清单",
     bomTotalLabel: "整机硬件总成本",
-    cadPackEyebrow: "OPEN-SOURCE 3D CAD SHELL · OMIGLASS",
-    cadPackTitle: "全套光固化 3D 打印结构件包（11 STL 分件）",
-    cadPackDesc: "与顶部 3D 展台同源的毫米级真实装配模型，含前框 9.15mm 光学通孔、背框走线槽与双侧配平镜腿舱，可直接导入切片软件打印。",
-    cadDownloadBtn: "下载 11 件 STL 结构包 (.zip)",
-    cadInspectBtn: "在 3D 展台中拆解预览",
     footerTagline: "以克制的工业设计与开源多模态智能，让每一双眼睛都能听见世界的轮廓。",
     footerReplay: "重播揭幕动画",
   },
@@ -404,11 +366,6 @@ export const UI_COPY = {
     bomTableEyebrow: "BILL OF MATERIALS · REV 3.0",
     bomTableTitle: "LUMEN Open Hardware Bill of Materials",
     bomTotalLabel: "Total Hardware BOM",
-    cadPackEyebrow: "OPEN-SOURCE 3D CAD SHELL · OMIGLASS",
-    cadPackTitle: "SLA 3D-Printable Structural Kit (11 STL Parts)",
-    cadPackDesc: "Millimeter-accurate CAD assembly powering the 3D stage above—including the 9.15mm camera bore, brow routing channels, and balanced temple bays.",
-    cadDownloadBtn: "Download 11-Part STL Kit (.zip)",
-    cadInspectBtn: "Explode in 3D Stage",
     footerTagline: "Crafted open-source eyewear and memory-native AI—helping every pair of eyes hear the contours of the world.",
     footerReplay: "Replay Unveiling",
   },
