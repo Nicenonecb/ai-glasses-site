@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --port 5188",
     "build": "tsc -b && vite build",
+    "deploy": "pnpm build && wrangler deploy",
     "preview": "vite preview --port 5188",
     "typecheck": "tsc --noEmit"
   },
@@ -22,6 +23,7 @@
     "@types/three": "^0.184.0",
     "@vitejs/plugin-react": "^4.5.0",
     "typescript": "^5.8.3",
-    "vite": "^6.3.5"
+    "vite": "^6.3.5",
+    "wrangler": "^4.171.0"
   }
 }
