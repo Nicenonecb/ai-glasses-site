@@ -1,0 +1,254 @@
+.viewportShell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 680 / 440;
+  max-height: min(500px, calc(100vh - 236px));
+  margin: 0 auto;
+  border-radius: 22px;
+  background:
+    radial-gradient(85% 75% at 50% 42%, rgba(28, 44, 78, 0.34) 0%, rgba(7, 10, 16, 0.92) 74%),
+    rgba(8, 11, 18, 0.88);
+  border: 1px solid rgba(158, 197, 255, 0.2);
+  box-shadow:
+    0 26px 70px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+}
+
+.sceneLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.985);
+  filter: blur(6px);
+  pointer-events: none;
+  transition:
+    opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sceneLayerPast {
+  opacity: 0;
+  transform: translate3d(0, -20px, 0) scale(0.985);
+  filter: blur(5px);
+  pointer-events: none;
+}
+
+.sceneLayerActive {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+  pointer-events: auto;
+}
+
+.sceneSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(0px);
+    opacity: 0.15;
+  }
+  18% {
+    opacity: 0.85;
+  }
+  82% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(316px);
+    opacity: 0.12;
+  }
+}
+
+.opticScanBeam {
+  animation: scanSweep 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes chevronFlow {
+  0% {
+    opacity: 0.22;
+    transform: translateY(8px);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateY(0px);
+  }
+  100% {
+    opacity: 0.22;
+    transform: translateY(-8px);
+  }
+}
+
+.corridorChevronA {
+  animation: chevronFlow 1.9s ease-in-out infinite;
+}
+
+.corridorChevronB {
+  animation: chevronFlow 1.9s ease-in-out 0.35s infinite;
+}
+
+.corridorChevronC {
+  animation: chevronFlow 1.9s ease-in-out 0.7s infinite;
+}
+
+@keyframes greenSignalPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.signalGlowPulse {
+  animation: greenSignalPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes acousticWaveExpand {
+  0% {
+    opacity: 0.1;
+    stroke-dashoffset: 24;
+  }
+  50% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0.15;
+    stroke-dashoffset: 0;
+  }
+}
+
+.beamArcA {
+  animation: greenSignalPulse 1.5s ease-in-out infinite;
+}
+
+.beamArcB {
+  animation: greenSignalPulse 1.5s ease-in-out 0.32s infinite;
+}
+
+.beamArcC {
+  animation: greenSignalPulse 1.5s ease-in-out 0.64s infinite;
+}
+
+.beamBoost {
+  animation-duration: 0.68s;
+}
+
+@keyframes ambientFlow {
+  0% {
+    stroke-dashoffset: 36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ambientWavePath {
+  stroke-dasharray: 5 7;
+  animation: ambientFlow 1.8s linear infinite;
+}
+
+@keyframes rawWalkJitter {
+  0% {
+    transform: translate(0px, -8px) rotate(-4.2deg);
+  }
+  20% {
+    transform: translate(5px, 7px) rotate(3.8deg);
+  }
+  42% {
+    transform: translate(-6px, -6px) rotate(-3.4deg);
+  }
+  65% {
+    transform: translate(4px, 8px) rotate(4.5deg);
+  }
+  84% {
+    transform: translate(-4px, -4px) rotate(-2.6deg);
+  }
+  100% {
+    transform: translate(0px, -8px) rotate(-4.2deg);
+  }
+}
+
+.rawJitterFrame {
+  transform-origin: 220px 172px;
+  animation: rawWalkJitter 1.45s ease-in-out infinite;
+}
+
+@keyframes postureSway {
+  0%,
+  100% {
+    transform: rotate(-3.2deg);
+  }
+  50% {
+    transform: rotate(4.6deg);
+  }
+}
+
+.postureNeedle {
+  transform-origin: 548px 186px;
+  animation: postureSway 2.8s ease-in-out infinite;
+}
+
+@keyframes waveformScroll {
+  0% {
+    transform: translateX(0px);
+  }
+  100% {
+    transform: translateX(-80px);
+  }
+}
+
+.gaitWaveScroll {
+  animation: waveformScroll 2.2s linear infinite;
+}
+
+@keyframes routeDash {
+  0% {
+    stroke-dashoffset: 44;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.memoryRouteLine {
+  stroke-dasharray: 6 6;
+  animation: routeDash 2.6s linear infinite;
+}
+
+.memoryCardGroup {
+  cursor: pointer;
+  transition: transform 0.22s ease;
+}
+
+.memoryCardGroup:hover {
+  filter: brightness(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opticScanBeam,
+  .corridorChevronA,
+  .corridorChevronB,
+  .corridorChevronC,
+  .signalGlowPulse,
+  .beamArcA,
+  .beamArcB,
+  .beamArcC,
+  .ambientWavePath,
+  .rawJitterFrame,
+  .postureNeedle,
+  .gaitWaveScroll,
+  .memoryRouteLine {
+    animation: none;
+  }
+}

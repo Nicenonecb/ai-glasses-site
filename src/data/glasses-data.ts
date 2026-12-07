@@ -267,16 +267,17 @@ export const LAB_RECORDS = [
 export const UI_COPY = {
   zh: {
     navStage: "空间展台",
+    navStory: "感知叙事",
     navBlueprint: "透视架构",
     navCapabilities: "核心感知",
     navBom: "开源清单",
     headerActionDeconstruct: "拆解构造",
     headerActionAssemble: "合拢整机",
-    veilEyebrow: "LUMEN ONE",
+    veilEyebrow: "Be You Eyes",
     veilTitle: "看不见的世界，听得见",
     veilSub: "智能助盲光学眼镜",
     introHint: "轻触揭幕",
-    stageEyebrow: "LUMEN ONE · FLAGSHIP ASSISTIVE EYEWEAR",
+    stageEyebrow: "Be You Eyes · FLAGSHIP ASSISTIVE EYEWEAR",
     stageTitleAssembled: "形如高定光学镜，内藏全栈感知",
     stageSubAssembled: "轻量化左右配平机身 · 点击 3D 眼镜解构内部五枚精密模组",
     clickGlassesHint: "点击眼镜 · 展开内部构造",
@@ -293,7 +294,7 @@ export const UI_COPY = {
     specLabel: "核心指标",
     voiceBadge: "近耳定向声场模拟",
     voicePlayBtn: "切换播报",
-    scrollExplore: "向下探索工程细节",
+    scrollExplore: "向下滑动 · 开启感知叙事",
     bpEyebrow: "INTERNAL TOPOLOGY",
     bpTitle: "毫米级分舱集成，左右力矩自然配平",
     bpDesc: "摒弃笨重外挂盒。右侧镜腿紧凑串联视觉、主控、六轴姿态与数字功放；左侧镜腿内嵌软包锂电构成对称反向配重。",
@@ -307,28 +308,40 @@ export const UI_COPY = {
     ],
     capEyebrow: "ASSISTIVE INTELLIGENCE",
     capTitle: "从瞬时路况解译，到有记忆的全天候陪伴",
-    capDesc: "不止于拍照识物。LUMEN 将平视微距光学、六轴姿态、开放声学与长期记忆大模型深度协同，交付克制、可信的行动指引。",
+    capDesc: "不止于拍照识物。Be You Eyes 将平视微距光学、六轴姿态、开放声学与长期记忆大模型深度协同，交付克制、可信的行动指引。",
     bomEyebrow: "OPEN HARDWARE & LAB PROOF",
     bomTitle: "精密，不该昂贵",
     bomDesc: "整机结构支持桌面光固化打印，核心电路采用标准邮票孔开源模组构建，任何开发者与公益团队均可完整复刻。",
     bomTableEyebrow: "BILL OF MATERIALS · REV 3.0",
-    bomTableTitle: "LUMEN 整机开源物料清单",
+    bomTableTitle: "Be You Eyes 整机开源物料清单",
     bomTotalLabel: "整机硬件总成本",
     footerTagline: "以克制的工业设计与开源多模态智能，让每一双眼睛都能听见世界的轮廓。",
     footerReplay: "重播揭幕动画",
+    storyPlayVoice: "试听定向语音",
+    storyPlayingVoice: "声场播报中...",
+    storyInspectModule: "在 3D 展台拆解",
+    storyScrollHint: "继续向下滚动推进下一幕",
+    railActs: [
+      { id: "stage", index: "01", label: "3D 展台" },
+      { id: "story", index: "02", label: "感知叙事" },
+      { id: "blueprint", index: "03", label: "透视架构" },
+      { id: "capabilities", index: "04", label: "核心感知" },
+      { id: "bom", index: "05", label: "开源清单" },
+    ],
   },
   en: {
     navStage: "3D Stage",
+    navStory: "Story",
     navBlueprint: "Architecture",
     navCapabilities: "Capabilities",
     navBom: "Open BOM",
     headerActionDeconstruct: "Deconstruct",
     headerActionAssemble: "Assemble",
-    veilEyebrow: "LUMEN ONE",
+    veilEyebrow: "Be You Eyes",
     veilTitle: "The unseen world, made audible.",
     veilSub: "ASSISTIVE AI EYEWEAR",
     introHint: "TAP TO UNVEIL",
-    stageEyebrow: "LUMEN ONE · FLAGSHIP ASSISTIVE EYEWEAR",
+    stageEyebrow: "Be You Eyes · FLAGSHIP ASSISTIVE EYEWEAR",
     stageTitleAssembled: "Sculpted Like Fine Eyewear. Built to See by Sound.",
     stageSubAssembled: "Balanced lightweight chassis · Click the 3D eyewear to deconstruct all 5 internal modules",
     clickGlassesHint: "Click Eyewear · Deconstruct Internals",
@@ -345,7 +358,7 @@ export const UI_COPY = {
     specLabel: "Key Spec",
     voiceBadge: "Open-Ear Acoustic Prompt",
     voicePlayBtn: "Next Prompt",
-    scrollExplore: "Scroll for Engineering",
+    scrollExplore: "Scroll to Begin the Story",
     bpEyebrow: "INTERNAL TOPOLOGY",
     bpTitle: "Millimeter-Scale Packaging. Balanced Mass.",
     bpDesc: "Zero external packs. Vision, dual-core compute, 6-axis IMU, and Class-D audio nest inside the right temple, counter-balanced by a left-temple pouch cell.",
@@ -359,14 +372,231 @@ export const UI_COPY = {
     ],
     capEyebrow: "ASSISTIVE INTELLIGENCE",
     capTitle: "From Instant Scene Reading to Memory-Driven Guidance",
-    capDesc: "Beyond snapshot recognition. LUMEN fuses eye-level optics, 1kHz motion sensing, open-ear acoustics, and long-term memory models.",
+    capDesc: "Beyond snapshot recognition. Be You Eyes fuses eye-level optics, 1kHz motion sensing, open-ear acoustics, and long-term memory models.",
     bomEyebrow: "OPEN HARDWARE & LAB PROOF",
     bomTitle: "Precision Shouldn't Cost a Fortune",
     bomDesc: "Designed for desktop SLA printing and off-the-shelf castellated modules so researchers, makers, and non-profits can reproduce every unit.",
     bomTableEyebrow: "BILL OF MATERIALS · REV 3.0",
-    bomTableTitle: "LUMEN Open Hardware Bill of Materials",
+    bomTableTitle: "Be You Eyes Open Hardware Bill of Materials",
     bomTotalLabel: "Total Hardware BOM",
     footerTagline: "Crafted open-source eyewear and memory-native AI—helping every pair of eyes hear the contours of the world.",
     footerReplay: "Replay Unveiling",
+    storyPlayVoice: "Hear Acoustic Cue",
+    storyPlayingVoice: "Playing Spatial Cue...",
+    storyInspectModule: "Inspect in 3D Stage",
+    storyScrollHint: "Keep scrolling to advance chapters",
+    railActs: [
+      { id: "stage", index: "01", label: "3D Stage" },
+      { id: "story", index: "02", label: "Story" },
+      { id: "blueprint", index: "03", label: "Topology" },
+      { id: "capabilities", index: "04", label: "Sensing" },
+      { id: "bom", index: "05", label: "Open BOM" },
+    ],
+  },
+} as const;
+
+export const MANIFESTO_COPY = {
+  zh: {
+    eyebrow: "ACT 01 → 02 · SENSORY TRANSLATION",
+    segments: [
+      "视觉，",
+      "不止于",
+      "眼球。",
+      "当光线",
+      "被译作",
+      "耳畔的",
+      "空间声场，",
+      "每一毫米",
+      "街道轮廓，",
+      "都清晰可听。",
+    ],
+    sub: "向下滚动，沿 120ms 全链路步入 Be You Eyes 的四重感知幕",
+    bgTop: "OPTICAL PERCEPTION · DIRECTIONAL ACOUSTICS",
+    bgBottom: "6-DOF TELEMETRY · MEMORY-NATIVE COMPANION",
+  },
+  en: {
+    eyebrow: "ACT 01 → 02 · SENSORY TRANSLATION",
+    segments: [
+      "Vision",
+      "goes",
+      "beyond",
+      "sight.",
+      "When",
+      "light",
+      "turns",
+      "into",
+      "spatial",
+      "sound,",
+      "every",
+      "contour",
+      "becomes",
+      "audible.",
+    ],
+    sub: "Scroll forward to step through Be You Eyes's four-layer sensory pipeline",
+    bgTop: "OPTICAL PERCEPTION · DIRECTIONAL ACOUSTICS",
+    bgBottom: "6-DOF TELEMETRY · MEMORY-NATIVE COMPANION",
+  },
+} as const;
+
+export type StoryChapterId = "vision" | "acoustics" | "posture" | "memory";
+
+export type StoryChapter = {
+  id: StoryChapterId;
+  index: string;
+  shortLabel: LocalizedText;
+  eyebrow: string;
+  title: LocalizedText;
+  lead: LocalizedText;
+  moduleId: string;
+  moduleCode: string;
+  metrics: ReadonlyArray<{ val: LocalizedText; label: LocalizedText }>;
+  hudCode: string;
+  hudTags: { zh: readonly string[]; en: readonly string[] };
+  voiceIdx?: number;
+};
+
+export const STORY_CHAPTERS: readonly StoryChapter[] = [
+  {
+    id: "vision",
+    index: "01",
+    shortLabel: { zh: "光学感知", en: "Optics" },
+    eyebrow: "SCENE 01 · EYE-LEVEL OPTICAL PERCEPTION",
+    title: {
+      zh: "一眼平视，万物成距",
+      en: "Eye-Level Optics. Instant Depth.",
+    },
+    lead: {
+      zh: "4mm 蓝宝石微孔镜头平齐隐入右桩头，以 68° 自然人眼视场实时扫描盲道、信号灯与近距文字，端到端语义响应低至 120ms。",
+      en: "A flush 4mm sapphire lens recessed into the right endpiece reads tactile paving, crosswalk signals, and close text across a natural 68° view in 120ms.",
+    },
+    moduleId: "camera",
+    moduleCode: "OV2640",
+    metrics: [
+      { val: { zh: "68°", en: "68°" }, label: { zh: "自然平视视场", en: "Natural FOV" } },
+      { val: { zh: "120ms", en: "120ms" }, label: { zh: "端到端解译", en: "Latency" } },
+      { val: { zh: "0.4–8.5m", en: "0.4–8.5m" }, label: { zh: "实时测距范围", en: "Depth Range" } },
+    ],
+    hudCode: "OPTIC.SCAN // DVP 8-BIT",
+    hudTags: {
+      zh: ["斑马线 · 2.4m", "绿灯剩余 · 11s", "路缘台阶 · 1.1m"],
+      en: ["CROSSWALK · 2.4M", "GREEN · 11S", "CURB STEP · 1.1M"],
+    },
+  },
+  {
+    id: "acoustics",
+    index: "02",
+    shortLabel: { zh: "开放声场", en: "Acoustics" },
+    eyebrow: "SCENE 02 · OPEN-EAR DIRECTIONAL SOUND",
+    title: {
+      zh: "把光线，译成耳畔低语",
+      en: "Light, Translated Into Sound.",
+    },
+    lead: {
+      zh: "双耳是洞察街区风险的生命线。MAX98357A 驱动镜腿近耳微腔，将克制清晰的语音以 32° 定向波束送至耳廓上方，完整保留真实环境车流音。",
+      en: "Your ears remain completely open to street traffic. A Class-D micro-chamber projects crisp speech along a 32° acoustic beam right above the ear canal.",
+    },
+    moduleId: "amp",
+    moduleCode: "MAX98357A",
+    metrics: [
+      { val: { zh: "0 遮蔽", en: "0 Block" }, label: { zh: "全开放耳道", en: "Open Ear" } },
+      { val: { zh: "32°", en: "32°" }, label: { zh: "近耳定向波束", en: "Acoustic Beam" } },
+      { val: { zh: "24-bit", en: "24-bit" }, label: { zh: "I2S 数字直驱", en: "I2S Digital" } },
+    ],
+    hudCode: "ACOUSTIC.BEAM // I2S 48kHz",
+    hudTags: {
+      zh: ["定向声束锁定", "环境音透传 100%", "低漏音私密播报"],
+      en: ["BEAM LOCKED", "AMBIENT 100%", "LOW-LEAK SPEECH"],
+    },
+    voiceIdx: 0,
+  },
+  {
+    id: "posture",
+    index: "03",
+    shortLabel: { zh: "空间姿态", en: "Posture" },
+    eyebrow: "SCENE 03 · 1kHz 6-DOF SPATIAL GYRO",
+    title: {
+      zh: "千赫兹稳像，时刻守护平衡",
+      en: "1kHz Balance. Unshakeable Poise.",
+    },
+    lead: {
+      zh: "ICM-42688 每秒 1,000 次融合角速度与重力矢量，动态补偿步行抖动与头部转向，并在突发失衡跌倒的瞬间触发守护响应。",
+      en: "ICM-42688 samples head orientation and gravity 1,000 times per second to stabilize walking frames and trigger instant fall-guard protection.",
+    },
+    moduleId: "imu",
+    moduleCode: "ICM-42688",
+    metrics: [
+      { val: { zh: "1,000Hz", en: "1,000Hz" }, label: { zh: "六轴姿态采样", en: "IMU Rate" } },
+      { val: { zh: "6-DOF", en: "6-DOF" }, label: { zh: "空间矢量融合", en: "Vector Fusion" } },
+      { val: { zh: "<180ms", en: "<180ms" }, label: { zh: "失衡跌倒预警", en: "Fall Alert" } },
+    ],
+    hudCode: "IMU.HORIZON // SPI 1000Hz",
+    hudTags: {
+      zh: ["步态稳像补偿", "水平基准锁定", "安全守护待命"],
+      en: ["GAIT STABILIZED", "HORIZON LOCKED", "GUARD ARMED"],
+    },
+  },
+  {
+    id: "memory",
+    index: "04",
+    shortLabel: { zh: "记忆协同", en: "Memory" },
+    eyebrow: "SCENE 04 · MEMORY-NATIVE MULTIMODAL AI",
+    title: {
+      zh: "越同行，越懂你的节奏",
+      en: "A Companion That Remembers.",
+    },
+    lead: {
+      zh: "ESP32-S3 双核算力中枢无线协同长期记忆多模态基座，沉淀常走路线、常放物件与播报语速偏好——从精密硬件，演进为默契同伴。",
+      en: "Dual-core ESP32-S3 bridges edge sensing with long-term memory models, remembering daily corners, object placements, and your preferred speech cadence.",
+    },
+    moduleId: "mcu",
+    moduleCode: "ESP32-S3",
+    metrics: [
+      { val: { zh: "240MHz", en: "240MHz" }, label: { zh: "双核边缘调度", en: "Dual-Core SoC" } },
+      { val: { zh: "BLE 5.0", en: "BLE 5.0" }, label: { zh: "低功耗无线协同", en: "Edge + Cloud" } },
+      { val: { zh: "长期记忆", en: "Persistent" }, label: { zh: "个人空间图谱", en: "Spatial Graph" } },
+    ],
+    hudCode: "NEURAL.GRAPH // MEMORY SYNC",
+    hudTags: {
+      zh: ["家门口转角", "常去咖啡馆", "药盒位置", "偏爱 1.1x 语速", "地铁 A 口盲道"],
+      en: ["Home Corner", "Daily Cafe", "Medicine Tray", "1.1x Pace", "Metro Exit A"],
+    },
+  },
+];
+
+export const SPEC_TICKER_ITEMS = {
+  zh: [
+    "OV2640 · 68° 平视微距光学",
+    "ESP32-S3 · 240MHz 双核协同",
+    "ICM-42688 · 1kHz 六轴稳像",
+    "MAX98357A · 开放式定向声场",
+    "1 : 1 左右配重均衡",
+    "¥346 零溢价开源硬件 BOM",
+    "桌面级 SLA 光固化可复刻",
+  ],
+  en: [
+    "OV2640 · 68° EYE-LEVEL OPTICS",
+    "ESP32-S3 · 240MHz DUAL-CORE",
+    "ICM-42688 · 1kHz 6-DOF IMU",
+    "MAX98357A · OPEN-EAR AUDIO",
+    "1 : 1 SYMMETRIC MASS BALANCE",
+    "¥346 (~$48) OPEN HARDWARE BOM",
+    "DESKTOP SLA 3D PRINTABLE",
+  ],
+} as const;
+
+export const FINALE_COPY = {
+  zh: {
+    eyebrow: "EPILOGUE · OPEN ASSISTIVE HARDWARE",
+    title: "让每一双眼睛，听见世界的轮廓。",
+    desc: "全部结构 CAD、固件与 ¥346 硬件清单保持透明可复刻。现在回到顶部 3D 展台，亲手拆解每一枚微电子舱位。",
+    primaryBtn: "拆解 3D 内部构造",
+    secondaryBtn: "重播真丝揭幕",
+  },
+  en: {
+    eyebrow: "EPILOGUE · OPEN ASSISTIVE HARDWARE",
+    title: "Helping every pair of eyes hear the contours of the world.",
+    desc: "CAD chassis, firmware, and the ¥346 (~$48) BOM stay transparent and reproducible. Return to the 3D stage to inspect every bay up close.",
+    primaryBtn: "Deconstruct in 3D",
+    secondaryBtn: "Replay Silk Unveil",
   },
 } as const;

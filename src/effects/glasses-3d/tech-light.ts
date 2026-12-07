@@ -1,7 +1,7 @@
 import * as THREE from "three";
 
-export const GLOW_BLUE = new THREE.Color("#7fb4ff");
-export const GLOW_WHITE = new THREE.Color("#dff0ff");
+export const GLOW_BLUE = new THREE.Color("#5a90e6");
+export const GLOW_WHITE = new THREE.Color("#a9cdff");
 
 const STRIP_VERTEX = /* glsl */ `
 #include <common>
@@ -40,17 +40,16 @@ void main() {
   float head = uIgnite * 1.12;
   float reveal = 1.0 - smoothstep(head - 0.1, head, s);
   float booting = smoothstep(0.0, 0.04, uIgnite) * (1.0 - smoothstep(0.82, 1.0, uIgnite));
-  float flash = exp(-pow((s - head + 0.05) * 16.0, 2.0)) * booting;
+  float flash = exp(-pow((s - head + 0.05) * 14.0, 2.0)) * booting;
   float wave = fract(s * 0.8 - uTime * 0.14 + uPhase);
-  float pulse = smoothstep(0.0, 0.1, wave) * (1.0 - smoothstep(0.1, 0.48, wave));
-  float ends = smoothstep(0.0, 0.035, u) * (1.0 - smoothstep(0.965, 1.0, u));
+  float pulse = smoothstep(0.0, 0.16, wave) * (1.0 - smoothstep(0.16, 0.54, wave));
+  float ends = smoothstep(0.0, 0.085, u) * (1.0 - smoothstep(0.915, 1.0, u));
   vec3 N = normalize(vNormalV);
   vec3 V = normalize(-vViewPos);
-  float core = 0.3 + 0.7 * pow(abs(dot(N, V)), 1.4);
-  vec3 col = mix(uColorA, uColorB, 0.2 + 0.8 * pulse);
-  float energy = uIntensity * core * (0.62 + 0.9 * pulse) * reveal + flash * 1.4;
+  float core = 0.35 + 0.65 * pow(abs(dot(N, V)), 1.6);
+  vec3 col = mix(uColorA, uColorB, 0.18 + 0.52 * pulse);
+  float energy = uIntensity * core * (0.52 + 0.34 * pulse) * reveal + flash * 0.55;
   gl_FragColor = vec4(col * energy * ends * uDim, 1.0);
-  #include <colorspace_fragment>
 }
 `;
 
@@ -116,7 +115,7 @@ export function setGlow(material: THREE.MeshBasicMaterial, base: THREE.Color, le
 const HDR_CLAMP_FLAG = "__hdrClamp";
 
 /** 将实体表面输出亮度钳制在 Bloom 阈值以下，只让导光条/光环这类发光件产生辉光 */
-export function clampSurfaceHdr(material: THREE.Material, max = 1.85): void {
+export function clampSurfaceHdr(material: THREE.Material, max = 0.92): void {
   if (material.userData[HDR_CLAMP_FLAG]) return;
   if ((material as THREE.ShaderMaterial).isShaderMaterial || material.toneMapped === false) return;
   material.userData[HDR_CLAMP_FLAG] = true;

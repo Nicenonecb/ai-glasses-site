@@ -1,0 +1,553 @@
+/* ==================== Act 1 -> Act 2 衔接宣言幕 (Manifesto Bridge) ==================== */
+.manifestoSection {
+  position: relative;
+  width: 100%;
+  padding: 124px 0 132px;
+  background:
+    radial-gradient(62% 52% at 50% 45%, rgba(62, 102, 206, 0.085) 0%, rgba(5, 5, 5, 0) 72%),
+    #050505;
+  overflow: hidden;
+}
+
+.bridgeThreadTop,
+.bridgeThreadBottom {
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.bridgeThreadTop {
+  top: 0;
+  height: 92px;
+  background: linear-gradient(180deg, rgba(158, 197, 255, 0), rgba(158, 197, 255, 0.55));
+  transform-origin: top center;
+}
+
+.bridgeThreadBottom {
+  bottom: 0;
+  height: 92px;
+  background: linear-gradient(180deg, rgba(158, 197, 255, 0.55), rgba(158, 197, 255, 0));
+  transform-origin: top center;
+}
+
+.manifestoGhostLayer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 44px 0;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.32;
+}
+
+.manifestoGhostRow {
+  white-space: nowrap;
+  text-align: center;
+  font-size: clamp(2.6rem, 7vw, 6.2rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(158, 197, 255, 0.085);
+  will-change: transform;
+}
+
+.manifestoInner {
+  position: relative;
+  z-index: 2;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 0 28px;
+  text-align: center;
+}
+
+.manifestoEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "SFMono-Regular", Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: rgba(158, 197, 255, 0.8);
+}
+
+.manifestoEyebrowDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #9ec5ff;
+  box-shadow: 0 0 10px rgba(158, 197, 255, 0.9);
+}
+
+.manifestoText {
+  margin: 28px auto 0;
+  max-width: 920px;
+  font-size: clamp(1.9rem, 4.1vw, 3.45rem);
+  font-weight: 500;
+  line-height: 1.38;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.manifestoWord {
+  display: inline-block;
+  white-space: nowrap;
+  transition: color 0.16s linear, text-shadow 0.2s linear;
+}
+
+.manifestoWordEn {
+  margin-right: 0.28em;
+}
+
+.manifestoBeamWrap {
+  width: min(320px, 60vw);
+  height: 1.5px;
+  margin: 34px auto 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.manifestoBeamFill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, rgba(114, 166, 255, 0.25), #a8cdff 65%, #f0f6ff 100%);
+  box-shadow: 0 0 12px rgba(158, 197, 255, 0.6);
+}
+
+.manifestoSub {
+  margin: 18px auto 0;
+  font-size: 13.5px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: rgba(196, 210, 238, 0.56);
+}
+
+/* ==================== Act 2: 四幕固定滚动叙事舞台 (Pinned Scrollytelling) ==================== */
+.storyTrack {
+  position: relative;
+  width: 100%;
+  height: 410vh;
+  background: #050505;
+}
+
+.storySticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  min-height: 660px;
+  overflow: hidden;
+  background: #050505;
+  display: flex;
+  align-items: center;
+}
+
+.storyCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.storyVignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(5, 5, 5, 0.88) 0%, rgba(5, 5, 5, 0.62) 38%, rgba(5, 5, 5, 0.08) 68%, rgba(5, 5, 5, 0.35) 100%),
+    linear-gradient(180deg, rgba(5, 5, 5, 0.85) 0%, rgba(5, 5, 5, 0) 14%, rgba(5, 5, 5, 0) 86%, rgba(5, 5, 5, 0.92) 100%);
+}
+
+.storyContent {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1360px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 86px 68px 28px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.storyTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.storyCounter {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "SFMono-Regular", Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: rgba(186, 208, 246, 0.72);
+}
+
+.storyCounterIndex {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.storyCounterBar {
+  width: 84px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.storyCounterBarFill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #7aa7ff, #dbe9ff);
+}
+
+.storyHudCode {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(12, 16, 26, 0.72);
+  border: 1px solid rgba(158, 197, 255, 0.18);
+  backdrop-filter: blur(12px);
+  font-family: "SFMono-Regular", Menlo, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: rgba(174, 206, 255, 0.85);
+}
+
+.storyMainGrid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(350px, 448px) minmax(0, 1fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.chapterStack {
+  position: relative;
+  width: 100%;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+}
+
+.visualStageColumn {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chapterCard {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translate3d(0, 32px, 0);
+  pointer-events: none;
+  transition:
+    opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chapterCardPast {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translate3d(0, -28px, 0);
+  pointer-events: none;
+}
+
+.chapterCardActive {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.chapterEyebrow {
+  font-family: "SFMono-Regular", Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #9ec5ff;
+}
+
+.chapterTitle {
+  margin: 0;
+  font-size: clamp(2rem, 3.5vw, 3.05rem);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  background: linear-gradient(180deg, #ffffff 0%, rgba(212, 226, 255, 0.84) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-wrap: balance;
+}
+
+.chapterLead {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.76;
+  color: rgba(206, 218, 242, 0.72);
+}
+
+.chapterMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.chapterMetric {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(18, 22, 32, 0.74) 0%, rgba(10, 12, 18, 0.84) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chapterMetric strong {
+  font-family: "SFMono-Regular", Menlo, monospace;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.chapterMetric span {
+  font-size: 11px;
+  color: rgba(190, 206, 236, 0.56);
+}
+
+.chapterActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.voiceDemoBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(158, 197, 255, 0.42);
+  background: rgba(158, 197, 255, 0.14);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.voiceDemoBtn:hover {
+  background: rgba(158, 197, 255, 0.24);
+  border-color: rgba(184, 214, 255, 0.72);
+  transform: translateY(-1px);
+}
+
+.voiceDemoBtnActive {
+  background: rgba(158, 197, 255, 0.28);
+  box-shadow: 0 0 22px rgba(130, 178, 255, 0.34);
+}
+
+.inspectModuleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.045);
+  color: rgba(232, 240, 255, 0.88);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.inspectModuleBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(165, 198, 255, 0.45);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.voiceQuotePill {
+  margin: 2px 0 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(12, 17, 28, 0.82);
+  border: 1px solid rgba(158, 197, 255, 0.22);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: rgba(226, 238, 255, 0.88);
+}
+
+/* 底部 4 幕交互导航条 */
+.storyFooterBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.chapterTabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  width: min(680px, 100%);
+}
+
+.chapterTab {
+  position: relative;
+  padding: 10px 12px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(12, 14, 20, 0.68);
+  backdrop-filter: blur(14px);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+  transition: border-color 0.22s ease, background 0.22s ease;
+}
+
+.chapterTab:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(18, 22, 32, 0.82);
+}
+
+.chapterTabActive {
+  border-color: rgba(158, 197, 255, 0.36);
+  background: rgba(20, 27, 42, 0.86);
+}
+
+.chapterTabTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "SFMono-Regular", Menlo, monospace;
+  font-size: 10px;
+  color: rgba(158, 197, 255, 0.72);
+}
+
+.chapterTabLabel {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(214, 226, 248, 0.72);
+}
+
+.chapterTabActive .chapterTabLabel {
+  color: #ffffff;
+}
+
+.chapterTabProgress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.chapterTabProgressFill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #6e9eff, #dceaff);
+}
+
+.storyScrollHint {
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: rgba(190, 206, 236, 0.45);
+  white-space: nowrap;
+}
+
+@media (max-width: 980px) {
+  .storyTrack {
+    height: 380vh;
+  }
+  .storyVignette {
+    background:
+      linear-gradient(180deg, rgba(5, 5, 5, 0.45) 0%, rgba(5, 5, 5, 0.18) 38%, rgba(5, 5, 5, 0.9) 62%, rgba(5, 5, 5, 0.96) 100%);
+  }
+  .storyContent {
+    padding: 74px 20px 18px;
+    gap: 10px;
+  }
+  .storyMainGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    align-content: center;
+  }
+  .visualStageColumn {
+    order: -1;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .chapterStack {
+    width: 100%;
+    min-height: 250px;
+  }
+  .storyScrollHint {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .manifestoSection {
+    padding: 86px 0 94px;
+  }
+  .chapterMetrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .chapterMetric {
+    padding: 10px;
+  }
+  .chapterMetric strong {
+    font-size: 13px;
+  }
+  .chapterTabs {
+    gap: 6px;
+  }
+  .chapterTab {
+    padding: 8px 8px 10px;
+  }
+  .chapterTabLabel {
+    font-size: 11px;
+  }
+}

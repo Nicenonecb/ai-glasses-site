@@ -6,9 +6,9 @@ import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 
-const BASE_STRENGTH = 0.42;
-const BOOST_STRENGTH = 0.38;
-const THRESHOLD = 2.2;
+const BASE_STRENGTH = 0.15;
+const BOOST_STRENGTH = 0.22;
+const THRESHOLD = 1.18;
 
 /** 仅让 HDR 自发光（光带、光刃、镜头环）溢出柔和泛光，机身保持在阈值以下 */
 export function BloomComposer({ boostRef }: { boostRef: { current: number } }) {
@@ -18,7 +18,7 @@ export function BloomComposer({ boostRef }: { boostRef: { current: number } }) {
     const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
     const effectComposer = new EffectComposer(gl, target);
     effectComposer.addPass(new RenderPass(scene, camera));
-    const bloomPass = new UnrealBloomPass(new THREE.Vector2(1, 1), BASE_STRENGTH, 0.5, THRESHOLD);
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(1, 1), BASE_STRENGTH, 0.34, THRESHOLD);
     effectComposer.addPass(bloomPass);
     effectComposer.addPass(new OutputPass());
     return { composer: effectComposer, bloom: bloomPass };

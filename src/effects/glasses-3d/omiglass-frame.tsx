@@ -18,7 +18,7 @@ type FrameManifest = { parts: PartManifest[] };
 export type OmiGlassFrameState = { explode: number; xray: number };
 
 const ASSET_BASE = `${import.meta.env.BASE_URL}models/omiglass`;
-const CREASE_ANGLE = THREE.MathUtils.degToRad(32);
+const CREASE_ANGLE = THREE.MathUtils.degToRad(44);
 
 /** 拆解时各真实结构件的位移方向（模型单位，乘以拆解进度） */
 export const OMIGLASS_EXPLODE_OFFSETS: Record<OmiGlassPartName, [number, number, number]> = {

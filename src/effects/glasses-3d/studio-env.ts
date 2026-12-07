@@ -17,17 +17,17 @@ export function StudioEnvironment() {
 
     // 顶部主柔光箱（勾勒镜框上沿与镜片连续银白高光带）
     const topSoftbox = new THREE.Mesh(
-      new THREE.PlaneGeometry(22, 4.2),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(6.2, 6.5, 7.2), side: THREE.DoubleSide }),
+      new THREE.PlaneGeometry(24, 6.5),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(1.45, 1.58, 1.82), side: THREE.DoubleSide }),
     );
     topSoftbox.position.set(0, 6.8, 2.6);
     topSoftbox.rotation.x = Math.PI / 2.15;
     envScene.add(topSoftbox);
 
-    // 前上方细长高光灯条（在黑曜石钢琴漆眉梁与蓝宝石镜片上拉出徕卡级锐利银线）
+    // 前上方柔和丝光灯带（温和勾勒眉梁轮廓，避免拉出刺眼白线）
     const heroSpecularStrip = new THREE.Mesh(
-      new THREE.PlaneGeometry(16, 0.85),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(9.5, 10.0, 11.2), side: THREE.DoubleSide }),
+      new THREE.PlaneGeometry(18, 2.8),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(1.55, 1.72, 2.05), side: THREE.DoubleSide }),
     );
     heroSpecularStrip.position.set(-0.8, 4.4, 6.2);
     heroSpecularStrip.lookAt(0, 0, 0);
@@ -35,8 +35,8 @@ export function StudioEnvironment() {
 
     // 左侧冷调蓝宝石轮廓光带（呼应 OpenBear 官网蓝白极光）
     const leftRim = new THREE.Mesh(
-      new THREE.PlaneGeometry(14, 4.8),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 2.4, 4.8), side: THREE.DoubleSide }),
+      new THREE.PlaneGeometry(16, 6.4),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(0.68, 0.96, 1.55), side: THREE.DoubleSide }),
     );
     leftRim.position.set(-7.2, 2.4, 3.8);
     leftRim.lookAt(0, 0, 0);
@@ -44,8 +44,8 @@ export function StudioEnvironment() {
 
     // 右后方铂金轮廓辅光带（凸显右镜腿内部芯片与钛金属铰链立体棱线）
     const rightKey = new THREE.Mesh(
-      new THREE.PlaneGeometry(13, 4.2),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 3.5, 4.2), side: THREE.DoubleSide }),
+      new THREE.PlaneGeometry(15, 5.8),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(0.92, 1.04, 1.28), side: THREE.DoubleSide }),
     );
     rightKey.position.set(7.0, 3.2, -3.8);
     rightKey.lookAt(0, 0, 0);
@@ -53,8 +53,8 @@ export function StudioEnvironment() {
 
     // 前向微弱眼神反光板（让前置 OV2640 光学镀膜呈现深邃镜面感）
     const frontFill = new THREE.Mesh(
-      new THREE.PlaneGeometry(11, 2.8),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(1.4, 1.85, 2.9), side: THREE.DoubleSide }),
+      new THREE.PlaneGeometry(14, 4.2),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(0.48, 0.62, 0.92), side: THREE.DoubleSide }),
     );
     frontFill.position.set(-0.6, 1.1, 8.2);
     frontFill.lookAt(0, 0, 0);
@@ -63,13 +63,13 @@ export function StudioEnvironment() {
     // 底部暗蓝漫反射地面环
     const floorBounce = new THREE.Mesh(
       new THREE.RingGeometry(2.5, 11, 48),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(0.14, 0.22, 0.42), side: THREE.DoubleSide }),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(0.1, 0.15, 0.28), side: THREE.DoubleSide }),
     );
     floorBounce.position.set(0, -5.5, 0);
     floorBounce.rotation.x = -Math.PI / 2;
     envScene.add(floorBounce);
 
-    const renderTarget = pmrem.fromScene(envScene, 0.035);
+    const renderTarget = pmrem.fromScene(envScene, 0.08);
     const prevEnv = scene.environment;
     scene.environment = renderTarget.texture;
 
@@ -155,7 +155,7 @@ export function createPcbTexture(label: string, sublabel: string, padCount = 7):
 
   ctx.fillStyle = "rgba(148, 163, 184, 0.55)";
   ctx.font = "500 13px ui-monospace, SFMono-Regular, Menlo, monospace";
-  ctx.fillText("LUMEN · REV 2.4 OPEN-HW", 74, 182);
+  ctx.fillText("Be You Eyes · REV 2.4 OPEN-HW", 74, 182);
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.anisotropy = 8;
@@ -199,7 +199,7 @@ export function createBatteryTexture(): THREE.CanvasTexture {
   // 激光蚀刻电芯参数
   ctx.fillStyle = "#111827";
   ctx.font = "700 28px ui-monospace, SFMono-Regular, Menlo, monospace";
-  ctx.fillText("LUMEN Li-Po 3.7V", 98, 108);
+  ctx.fillText("Be You Eyes Li-Po 3.7V", 98, 108);
   ctx.fillStyle = "rgba(17, 24, 39, 0.72)";
   ctx.font = "600 17px ui-monospace, SFMono-Regular, Menlo, monospace";
   ctx.fillText("COUNTERWEIGHT CELL · 1.85Wh", 98, 144);

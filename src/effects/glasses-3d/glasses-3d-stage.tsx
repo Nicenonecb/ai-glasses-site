@@ -87,6 +87,8 @@ export function Glasses3DStage({
   const [promptIndex, setPromptIndex] = useState(0);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [introPhase, setIntroPhase] = useState<"veiled" | "lifting" | "done">("veiled");
+  const [stageInView, setStageInView] = useState(true);
+  const stageRootRef = useRef<HTMLDivElement | null>(null);
   const pointerRef = useRef({ x: 0, y: 0 });
   const modelGroupRef = useRef<THREE.Group>(null);
   const igniteRef = useRef(0);
@@ -116,6 +118,19 @@ export function Glasses3DStage({
     };
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => window.removeEventListener("pointermove", onMove);
+  }, []);
+
+  useEffect(() => {
+    const el = stageRootRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setStageInView(entries[0]?.isIntersecting ?? true);
+      },
+      { rootMargin: "120px 0px 120px 0px", threshold: 0.01 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   const orbitTargetRef = useRef<OrbitState>({ ...SHOWCASE_ORBIT });
@@ -308,6 +323,7 @@ export function Glasses3DStage({
 
   return (
     <div
+      ref={stageRootRef}
       className={`${styles.root} ${introPhase === "veiled" ? styles.rootIntro : ""}`}
       onPointerDown={handleStagePointerDown}
       onPointerMove={handleStagePointerMove}
@@ -319,26 +335,27 @@ export function Glasses3DStage({
 
       <Canvas
         className={styles.canvas}
+        frameloop={stageInView ? "always" : "never"}
         dpr={[1, 2]}
         camera={{ position: [-2.6, 1.15, 5.4], fov: 33 }}
         gl={{
           antialias: true,
           powerPreference: "high-performance",
           toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 1.32,
+          toneMappingExposure: 1.06,
         }}
       >
         <color attach="background" args={["#050505"]} />
         <fog attach="fog" args={["#050505", 13.5, 27]} />
 
         <StudioEnvironment />
-        <ambientLight intensity={0.55} color="#e2edff" />
-        <directionalLight position={[-3.8, 7.6, 5.8]} intensity={2.7} color="#ffffff" />
-        <directionalLight position={[5.2, 4.4, -3.4]} intensity={1.75} color="#c7dcff" />
-        <directionalLight position={[-5.6, 3.4, -4.8]} intensity={1.65} color="#b4ccff" />
-        <directionalLight position={[5.6, 3.0, -4.6]} intensity={1.45} color="#dce8ff" />
-        <pointLight position={[-4.8, 2.2, 4.2]} intensity={3.2} color="#7aa7ff" distance={18} />
-        <pointLight position={[4.2, -1.2, 4.0]} intensity={2.0} color="#9ec5ff" distance={16} />
+        <ambientLight intensity={0.54} color="#dce7ff" />
+        <directionalLight position={[-3.5, 6.8, 5.5]} intensity={1.42} color="#f5f8ff" />
+        <directionalLight position={[5.2, 4.2, -3.6]} intensity={1.12} color="#b2ccff" />
+        <directionalLight position={[-5.4, 2.8, -4.6]} intensity={0.85} color="#a2bef7" />
+        <directionalLight position={[0.4, -4.0, 3.2]} intensity={0.32} color="#6c89c8" />
+        <pointLight position={[-4.6, 2.0, 4.2]} intensity={0.85} color="#7aa7ff" distance={18} />
+        <pointLight position={[4.0, -1.2, 4.0]} intensity={0.55} color="#9ec5ff" distance={16} />
 
         <OrbitCameraRig targetRef={orbitTargetRef} veilCovered={veilCovered} />
         {introPhase !== "done" && (
@@ -373,6 +390,7 @@ export function Glasses3DStage({
             scale={MODEL_SCALE}
             onSelectModule={handleSelectById}
             onToggleFrameClick={handleToggleDeconstruct}
+            igniteRef={igniteRef}
           />
         </group>
 

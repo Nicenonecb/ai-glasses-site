@@ -82,8 +82,8 @@ type GlassesModel3DProps = {
   igniteRef?: { current: number };
 };
 
-const SOLID_OBSIDIAN_COLOR = new THREE.Color("#0c0f16");
-const SOLID_GRAPHITE_COLOR = new THREE.Color("#2a303b");
+const SOLID_OBSIDIAN_COLOR = new THREE.Color("#181e2a");
+const SOLID_GRAPHITE_COLOR = new THREE.Color("#262d3c");
 const XRAY_QUARTZ_COLOR = new THREE.Color("#5674a6");
 const SOLID_EMISSIVE = new THREE.Color("#03050a");
 const XRAY_EMISSIVE = new THREE.Color("#13274c");
@@ -114,40 +114,42 @@ export function GlassesModel3D({
   const legLeftAttachRef = useRef<THREE.Group>(null);
   const lensAttachRef = useRef<THREE.Group>(null);
 
-  /** 真实镜架材质：黑曜石枪灰清漆机身 + 石墨钛拉丝外盖板，透视态平滑化作烟熏蓝水晶 */
+  /** 真实镜架材质：哑光丝缎黑曜石机身 + 微喷砂石墨钛外盖板，透视态平滑化作烟熏蓝水晶 */
   const frameMats = useMemo(() => {
     const body = new THREE.MeshPhysicalMaterial({
-      color: "#0b0e14",
+      color: "#181e2a",
       emissive: "#03050a",
-      emissiveIntensity: 0.08,
-      metalness: 0.55,
-      roughness: 0.2,
-      clearcoat: 1,
-      clearcoatRoughness: 0.07,
-      envMapIntensity: 1.9,
+      emissiveIntensity: 0.05,
+      metalness: 0.24,
+      roughness: 0.48,
+      clearcoat: 0.14,
+      clearcoatRoughness: 0.44,
+      specularIntensity: 0.42,
+      envMapIntensity: 0.72,
       side: THREE.DoubleSide,
     });
     const accent = new THREE.MeshPhysicalMaterial({
-      color: "#2a303b",
+      color: "#262d3c",
       emissive: "#03050a",
-      emissiveIntensity: 0.06,
-      metalness: 0.88,
-      roughness: 0.34,
-      clearcoat: 0.35,
-      clearcoatRoughness: 0.3,
-      envMapIntensity: 1.3,
+      emissiveIntensity: 0.04,
+      metalness: 0.52,
+      roughness: 0.5,
+      clearcoat: 0.08,
+      clearcoatRoughness: 0.48,
+      specularIntensity: 0.4,
+      envMapIntensity: 0.74,
       side: THREE.DoubleSide,
     });
-    clampSurfaceHdr(body);
-    clampSurfaceHdr(accent);
+    clampSurfaceHdr(body, 0.92);
+    clampSurfaceHdr(accent, 0.92);
     return { body, accent };
   }, []);
 
   const lightMats = useMemo(
     () => ({
-      brow: createLightStripMaterial({ mode: "center", intensity: 2.1 }),
-      templeRight: createLightStripMaterial({ mode: "linear", intensity: 1.75, phase: 0 }),
-      templeLeft: createLightStripMaterial({ mode: "linear", intensity: 1.75, phase: 0.5 }),
+      brow: createLightStripMaterial({ mode: "center", intensity: 0.62 }),
+      templeRight: createLightStripMaterial({ mode: "linear", intensity: 0.56, phase: 0 }),
+      templeLeft: createLightStripMaterial({ mode: "linear", intensity: 0.56, phase: 0.5 }),
       camRing: createGlowMaterial(),
       statusDot: createGlowMaterial(),
     }),
@@ -197,10 +199,10 @@ export function GlassesModel3D({
     ]);
     const browPowerTube = new THREE.TubeGeometry(browPowerCurve, 52, 0.0065, 6, false);
 
-    const browLight = new THREE.TubeGeometry(createBrowCurve(0.0026), 220, 0.0036, 10, false);
+    const browLight = new THREE.TubeGeometry(createBrowCurve(0.0023), 220, 0.0023, 10, false);
     const browGroove = new THREE.TubeGeometry(createBrowCurve(-0.0018), 220, 0.0066, 10, false);
-    const rightTempleLight = new THREE.TubeGeometry(createTempleStripCurve(-1, 0.0014), 120, 0.0034, 8, false);
-    const leftTempleLight = new THREE.TubeGeometry(createTempleStripCurve(1, 0.0014), 120, 0.0034, 8, false);
+    const rightTempleLight = new THREE.TubeGeometry(createTempleStripCurve(-1, 0.0012), 120, 0.0021, 8, false);
+    const leftTempleLight = new THREE.TubeGeometry(createTempleStripCurve(1, 0.0012), 120, 0.0021, 8, false);
     const rightTempleGroove = new THREE.TubeGeometry(createTempleStripCurve(-1, -0.0026), 120, 0.006, 8, false);
     const leftTempleGroove = new THREE.TubeGeometry(createTempleStripCurve(1, -0.0026), 120, 0.006, 8, false);
 
@@ -266,12 +268,16 @@ export function GlassesModel3D({
       solidColor: THREE.Color,
       solidMetalness: number,
       solidRoughness: number,
+      solidClearcoat: number,
+      solidEnvIntensity: number,
     ) => {
       mat.color.lerpColors(solidColor, XRAY_QUARTZ_COLOR, xr);
       mat.emissive.lerpColors(SOLID_EMISSIVE, XRAY_EMISSIVE, xr);
-      mat.emissiveIntensity = THREE.MathUtils.lerp(0.08, 0.24, xr);
+      mat.emissiveIntensity = THREE.MathUtils.lerp(0.05, 0.22, xr);
       mat.metalness = THREE.MathUtils.lerp(solidMetalness, 0.16, xr);
-      mat.roughness = THREE.MathUtils.lerp(solidRoughness, 0.16, xr);
+      mat.roughness = THREE.MathUtils.lerp(solidRoughness, 0.24, xr);
+      mat.clearcoat = THREE.MathUtils.lerp(solidClearcoat, 0.25, xr);
+      mat.envMapIntensity = THREE.MathUtils.lerp(solidEnvIntensity, 0.78, xr);
       mat.opacity = THREE.MathUtils.lerp(1, 0.26, xr);
       const isTrans = xr > 0.02;
       if (mat.transparent !== isTrans || mat.depthWrite !== !isTrans) {
@@ -281,8 +287,8 @@ export function GlassesModel3D({
       }
     };
 
-    updateShellMaterial(frameMats.body, SOLID_OBSIDIAN_COLOR, 0.55, 0.2);
-    updateShellMaterial(frameMats.accent, SOLID_GRAPHITE_COLOR, 0.88, 0.34);
+    updateShellMaterial(frameMats.body, SOLID_OBSIDIAN_COLOR, 0.24, 0.48, 0.14, 0.72);
+    updateShellMaterial(frameMats.accent, SOLID_GRAPHITE_COLOR, 0.52, 0.5, 0.08, 0.74);
 
     // 真实结构件拆解位移：前框 / 双镜腿上的导光条、镜头、镜片随所属零件同步平移
     frameStateRef.current.explode = e;
@@ -317,14 +323,14 @@ export function GlassesModel3D({
       mat.uniforms.uDim.value = lightDim;
     }
     const breath = 0.5 + 0.5 * Math.sin(t * 1.6);
-    setGlow(lightMats.camRing, GLOW_BLUE, camIg * (1.25 + 0.55 * breath + pulseEnergy * 1.1) * lightDim);
+    setGlow(lightMats.camRing, GLOW_BLUE, camIg * (0.62 + 0.24 * breath + pulseEnergy * 0.45) * lightDim);
     setGlow(
       lightMats.statusDot,
       GLOW_WHITE,
-      camIg * (0.8 + 0.7 * (0.5 + 0.5 * Math.sin(t * 0.9))) * lightDim,
+      camIg * (0.48 + 0.26 * (0.5 + 0.5 * Math.sin(t * 0.9))) * lightDim,
     );
     if (camLensMatRef.current) {
-      camLensMatRef.current.emissiveIntensity = (0.1 + pulseEnergy * 0.5) * (0.3 + 0.7 * camIg);
+      camLensMatRef.current.emissiveIntensity = (0.08 + pulseEnergy * 0.32) * (0.3 + 0.7 * camIg);
     }
 
     if (rootRef.current) {
@@ -447,7 +453,7 @@ export function GlassesModel3D({
           <group position={CAMERA_ANCHOR} scale={0.78}>
             <mesh renderOrder={7}>
               <ringGeometry args={[0.0505, 0.06, 48]} />
-              <meshStandardMaterial color="#262c38" metalness={0.9} roughness={0.32} side={THREE.DoubleSide} />
+              <meshStandardMaterial color="#262c38" metalness={0.68} roughness={0.44} envMapIntensity={0.6} side={THREE.DoubleSide} />
             </mesh>
             <mesh position={[0, 0, 0.0004]} material={lightMats.camRing} renderOrder={9}>
               <ringGeometry args={[0.0468, 0.0502, 48]} />
@@ -455,16 +461,16 @@ export function GlassesModel3D({
             <mesh position={[0, 0, 0.0002]} renderOrder={7}>
               <ringGeometry args={[0.037, 0.0465, 48]} />
               <meshStandardMaterial
-                color="#c3ccda"
-                metalness={0.95}
-                roughness={0.24}
-                envMapIntensity={1.3}
+                color="#7c879a"
+                metalness={0.72}
+                roughness={0.38}
+                envMapIntensity={0.65}
                 side={THREE.DoubleSide}
               />
             </mesh>
             <mesh position={[0, 0, -0.0005]} renderOrder={7}>
               <circleGeometry args={[0.037, 40]} />
-              <meshPhysicalMaterial color="#03050a" metalness={0.2} roughness={0.1} clearcoat={1} clearcoatRoughness={0.1} />
+              <meshPhysicalMaterial color="#03050a" metalness={0.18} roughness={0.22} clearcoat={0.35} clearcoatRoughness={0.22} envMapIntensity={0.6} />
             </mesh>
             <mesh position={[0, 0, 0.0015]} scale={[1, 1, 0.3]} renderOrder={8}>
               <sphereGeometry args={[0.024, 32, 24]} />
@@ -472,14 +478,14 @@ export function GlassesModel3D({
                 ref={camLensMatRef}
                 color="#07122a"
                 emissive="#2f6fd8"
-                emissiveIntensity={0.1}
+                emissiveIntensity={0.08}
                 metalness={0.15}
-                roughness={0.1}
-                clearcoat={1}
-                clearcoatRoughness={0.1}
-                iridescence={1}
+                roughness={0.18}
+                clearcoat={0.45}
+                clearcoatRoughness={0.2}
+                iridescence={0.55}
                 iridescenceIOR={1.5}
-                envMapIntensity={1.5}
+                envMapIntensity={0.75}
               />
             </mesh>
           </group>
@@ -489,16 +495,16 @@ export function GlassesModel3D({
             <mesh renderOrder={7}>
               <ringGeometry args={[0.03, 0.04, 40]} />
               <meshStandardMaterial
-                color="#c3ccda"
-                metalness={0.95}
-                roughness={0.26}
-                envMapIntensity={1.3}
+                color="#7c879a"
+                metalness={0.72}
+                roughness={0.4}
+                envMapIntensity={0.65}
                 side={THREE.DoubleSide}
               />
             </mesh>
             <mesh position={[0, 0, 0.0005]} renderOrder={7}>
               <circleGeometry args={[0.03, 32]} />
-              <meshPhysicalMaterial color="#04070e" metalness={0.2} roughness={0.12} clearcoat={1} clearcoatRoughness={0.1} />
+              <meshPhysicalMaterial color="#04070e" metalness={0.18} roughness={0.24} clearcoat={0.3} clearcoatRoughness={0.24} envMapIntensity={0.55} />
             </mesh>
             <mesh position={[0, 0, 0.0012]} material={lightMats.statusDot} renderOrder={9}>
               <circleGeometry args={[0.0065, 24]} />
@@ -528,18 +534,18 @@ export function GlassesModel3D({
             <meshPhysicalMaterial
               color="#060d1c"
               emissive="#040a18"
-              emissiveIntensity={0.1}
-              metalness={0.06}
-              roughness={0.1}
-              clearcoat={0.5}
-              clearcoatRoughness={0.14}
-              specularIntensity={0.55}
-              iridescence={0.65}
+              emissiveIntensity={0.07}
+              metalness={0.04}
+              roughness={0.16}
+              clearcoat={0.22}
+              clearcoatRoughness={0.24}
+              specularIntensity={0.35}
+              iridescence={0.32}
               iridescenceIOR={1.45}
               iridescenceThicknessRange={[180, 520]}
-              envMapIntensity={1.6}
+              envMapIntensity={0.62}
               transparent
-              opacity={0.46}
+              opacity={0.42}
               depthWrite={false}
               side={THREE.DoubleSide}
             />
